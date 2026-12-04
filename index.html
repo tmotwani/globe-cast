@@ -98,6 +98,34 @@ h2,h3,p{margin:0}
 .step{display:grid;grid-template-columns:104px 1fr;gap:8px;margin:7px 0}.step .n{font-weight:700;font-variant-numeric:tabular-nums}.step .by{display:block;color:var(--dim);font-size:13.5px}.step.mv{background:var(--acc-soft);border-radius:12px;padding:7px 8px;margin:8px -8px;color:#2c3f9c;font-weight:600}.step.mv span:first-child{color:#2c3f9c}.step.mv .by{color:#2c3f9c;font-weight:400}
 .started{margin-top:20px}.started p{margin-top:6px;font-size:15.5px}.lnk{color:var(--acc);font-weight:600;font-size:14.5px;margin-top:6px;text-align:left}.step span:first-child{color:var(--dim);font-variant-numeric:tabular-nums}
 .hl{padding:5px 0 5px 12px;border-left:3px solid var(--line);border-radius:2px;margin:5px 0;font-size:14px;line-height:1.35}.hl .m{color:var(--dim);font-size:12.5px}
+/* the detail slot (laptop and tablet): four tall cards beside the story card; one opens in full */
+#slot{position:absolute;right:470px;top:84px;height:calc(100% - 108px);z-index:5;opacity:0;transform:translateX(30px);pointer-events:none;transition:opacity .4s,transform .5s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column}
+#slot.in{opacity:1;transform:none;pointer-events:auto}
+#slot .sh{flex:none;display:flex;align-items:center;gap:10px;height:40px;margin-bottom:10px}#slot .sh .lbl{flex:1;padding-left:6px}
+#slot .tcs{display:flex;gap:12px;align-items:flex-start}
+.tcard{flex:none;width:var(--cw);height:var(--ch);background:var(--card);border-radius:20px;box-shadow:var(--shadow);padding:18px 15px 16px;text-align:left;display:flex;flex-direction:column;gap:10px;overflow:hidden;transition:transform .25s,box-shadow .25s}
+.tcard:hover{transform:translateY(-3px);box-shadow:0 14px 40px rgba(70,56,30,.16),0 1px 3px rgba(70,56,30,.06)}
+.tcard h3{margin:0;font-size:15.5px;line-height:1.25;font-weight:650;min-height:3.75em}.tcard .big{font-size:min(38px,calc(var(--cw)*.24));font-weight:700;line-height:1;margin-top:6px}.tcard .big small{display:block;font-size:13px;font-weight:500;color:var(--dim);margin-top:5px;line-height:1.25}
+.tcard p{margin:0;font-size:13.5px;line-height:1.42;color:var(--dim);display:-webkit-box;-webkit-line-clamp:7;-webkit-box-orient:vertical;overflow:hidden}.tcard p b{color:var(--ink);font-weight:600}
+.tcard .viz{display:flex;align-items:flex-end;gap:2px;height:44px;margin-top:2px}.tcard .viz i{flex:1;background:#dfe5fb;border-radius:2px 2px 0 0;min-height:2px}.tcard .viz i.l{background:var(--acc)}.tcard svg{width:100%;height:44px;display:block}
+.tcard .open{margin-top:auto;color:var(--acc);font-weight:600;font-size:13.5px}.tcard .lvb{width:52px;height:52px;margin-top:4px}
+#slot.full{background:var(--card);border-radius:22px;box-shadow:var(--shadow)}#slot.full .sh{height:56px;margin:0;padding:0 14px 0 12px;border-bottom:1px solid var(--line)}#slot.full .sh h3{flex:1;margin:0;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#slot .sbody{flex:1;overflow:auto;padding:14px 22px 24px;font-size:14.5px}#slot .sbody h4{margin:16px 0 4px;font-size:12.5px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--dim)}#slot .sbody .tl li{cursor:default}
+#slot .sbtn{padding:7px 13px;border-radius:999px;background:var(--soft);font-weight:600;font-size:14px;white-space:nowrap}#slot .sbtn:hover{background:var(--line)}#slot:not(.full) .sbtn{background:var(--card);box-shadow:var(--shadow)}
+@media(min-width:761px){body.slot #card{height:calc(100% - 108px)}body.slot #list{opacity:0;transform:translateX(-20px);transition:opacity .4s,transform .4s}body.slot #list,body.slot #list *{pointer-events:none!important}body.slot #time,body.slot #conn,body.slot #hint{opacity:0!important;pointer-events:none}}
+@media(max-width:760px){
+ #slot{left:0;right:0;width:auto;height:auto;bottom:0;top:20%;z-index:8;opacity:1;flex-direction:row;transform:translateX(104%);transition:transform .42s cubic-bezier(.2,.8,.2,1)}
+ #slot.in{transform:translateX(var(--dx,0px))}#slot.dragging{transition:none}
+ #edge{flex:none;width:56px;background:var(--card);border-radius:22px 0 0 0;display:flex;flex-direction:column;align-items:center;gap:12px;padding:16px 0 calc(16px + env(safe-area-inset-bottom));touch-action:none;cursor:grab}
+ #edge .lv{flex:none}#edge .vt{writing-mode:vertical-rl;font-weight:600;font-size:15px;line-height:1.2;color:var(--dim);max-height:52%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}#edge .pull{margin-top:auto;font-size:24px;color:var(--dim);line-height:1}
+ .mcard{flex:1;min-width:0;display:flex;flex-direction:column;background:var(--card);border-radius:22px 0 0 0;box-shadow:-10px 0 30px rgba(70,56,30,.18)}
+ #slot .mcard .sh{height:54px;margin:0;padding:0 12px 0 16px;border-bottom:1px solid var(--line)}#slot .mcard .sh h3{flex:1;margin:0;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ #slot .mcard .sbtn{background:var(--soft);box-shadow:none}#slot .sbody{padding:10px 16px calc(24px + env(safe-area-inset-bottom));overscroll-behavior:contain;font-size:15px}
+ .mrow{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:15px 2px;border-bottom:1px solid var(--line)}.mrow .mn{flex:none;min-width:54px;text-align:center;font-size:22px;font-weight:700}.mrow .mn.lv{min-width:0;margin:0 8px;font-size:17px}
+ .mrow .mt{flex:1;min-width:0}.mrow b{display:block;font-size:16px}.mrow .m{display:block;font-size:14px;color:var(--dim);margin-top:2px;line-height:1.3}.mrow .ch{color:var(--dim);font-size:22px}
+ body.strip #conn,body.strip #hint,body.strip #cap,body.strip #pl.quick{display:none}
+}
+.grp{border-top:1px solid var(--line)}.grph{display:flex;justify-content:space-between;gap:10px;width:100%;text-align:left;padding:9px 0;font-weight:600}.grph .pm{color:var(--dim)}.grpb{padding:0 0 10px}.gmore{margin-top:8px;padding:8px 14px;border-radius:999px;background:#f1ede4;font-weight:600;font-size:14px}.gmore span{font-weight:400;color:var(--dim)}
 details{margin:6px 0}details summary{cursor:pointer;font-weight:600;padding:4px 0}
 .kv{display:grid;grid-template-columns:1fr auto;gap:3px 12px}.kv span:nth-child(even){text-align:right;font-variant-numeric:tabular-nums}
 .chip{display:inline-flex;align-items:center;gap:6px;border-radius:999px;background:var(--soft);padding:5px 12px;font-size:13.5px;margin:3px 4px 3px 0}
@@ -172,7 +200,7 @@ table{border-collapse:collapse;width:100%;font-size:13.5px}td,th{padding:4px 6px
 /* live: badges, the update line, a short message */
 .bdg{display:inline-block;background:var(--acc-soft);color:#2c3f9c;border-radius:999px;padding:1px 8px;margin-right:6px;font-size:12.5px;font-weight:600;white-space:nowrap}
 #live{display:none;font-size:14px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#live button,#range button{color:var(--acc);font-weight:600;padding:0 0 0 6px;font-size:inherit}
-@media(max-width:900px){body.live #live{display:block;max-width:calc(100vw - 150px)}body.live #sub{display:none}}
+@media(max-width:900px){body.live #live{display:block;max-width:calc(100vw - 150px)}}@media(max-width:760px){body.live #live{max-width:calc(100vw - 214px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}@media(max-width:900px){body.live #sub{display:none}}
 #bord[hidden]{display:none}#brief .bh .lbl{white-space:nowrap}
 #toast{position:absolute;left:50%;bottom:150px;transform:translateX(-50%);z-index:9;background:var(--card);border-radius:999px;box-shadow:var(--shadow);padding:10px 18px;font-size:15px;opacity:0;pointer-events:none;transition:opacity .4s;max-width:calc(100vw - 32px);text-align:center}#toast.in{opacity:1}
 /* time pill */
@@ -221,6 +249,7 @@ table{border-collapse:collapse;width:100%;font-size:13.5px}td,th{padding:4px 6px
 <div id="menu" hidden><button data-m="brief">The Brief: the day in short cards</button><button data-m="stories">All stories</button><button data-m="search">Search headlines</button><button data-m="surp">Surprise me</button><button data-m="tour">Take the tour</button><button data-m="about">About this page</button><label>Hour of the day<input id="hr2" type="range" min="0" max="23" value="23"></label></div>
 <div id="list"><div class="hd">Top stories</div><div id="tops" style="display:contents"></div><button id="more">More stories →</button>
  <div id="all"><div class="bar"><div><button id="backtop" style="color:var(--acc);font-weight:600">← Top stories</button><select id="sort" aria-label="Sort stories"></select></div><input id="q" placeholder="Search headlines" aria-label="Search headlines"></div><div id="rows"></div></div></div>
+<div id="slot"></div>
 <div id="card"></div>
 <div id="brief" hidden><div class="bh"><span class="lbl">The Brief</span><span class="seg" id="bord"><button data-o="level">Biggest<span class="lg"> first</span></button><button data-o="new">Newest<span class="lg"> first</span></button></span><button class="quiet" id="bx" style="padding:6px 8px"><span class="lg">Close ✕</span><span class="st">Globe →</span></button></div><div id="bcard"></div><div class="bnav"><button id="bprev" aria-label="Previous story">↑<span class="lg"> Previous</span></button><span id="bn"></span><button id="bnext" aria-label="Next story">Next ↓</button></div></div>
 <div id="hov" class="float"></div><div id="cap" class="float"></div><div id="pl" class="float"><button id="plx" aria-label="Close the play">✕</button><div id="plk"></div><div id="plbig"></div><div id="plsrc"></div><div id="plbar" role="slider" tabindex="0" aria-label="Position in the story"></div><div id="plax"></div><div class="plrow"><button id="plpp" aria-label="Play or pause">❚❚</button><span class="seg" id="plsc"><button data-sc="week"><span class="lg">The week</span><span class="st">Week</span></button><button data-sc="day">Today</button></span><span class="sp"></span><span class="seg" id="plsp"><button data-sp="slow">Slow</button><button data-sp="normal">Normal</button><button data-sp="fast">Fast</button></span></div></div><div id="conn" class="float"></div><div id="endmsg" class="float">That was the day. Pick any mountain, or press Surprise me.</div>
@@ -304,7 +333,7 @@ const THE=new Set(['United States','United Kingdom','Netherlands','Philippines',
 const andList=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a[a.length-1];
 const pname=s=>{const p=s.split(',').map(x=>x.trim()),a=p[0],b=p[p.length-1];return p.length>1&&a!==b?a+', '+b:a};
 const fx=v=>v.toFixed(1).replace(/\.0$/,''),sum=a=>a.reduce((x,y)=>x+y,0);
-let hour=LAST,sel=null,selPlace=null,mode='top',sortBy=CARRY?CARRY.sortBy:'level',fold=new Set(),moreOpen=false,qres=null,playing=null,panel=null;
+let hour=LAST,sel=null,selPlace=null,mode='top',sortBy=CARRY?CARRY.sortBy:'level',gopen=new Set(),gshow=new Map(),slot=null,qres=null,playing=null,panel=null;
 const seen=new Set(CARRY?CARRY.seen:[]);
 
 // ---------- rules (each one is stated in LIMITS.md) ----------
@@ -427,10 +456,13 @@ const arcGroup=new THREE.Group();scene.add(arcGroup);let arcs=[];const TSEG=48,T
 const arcMat=new THREE.MeshBasicMaterial({color:COL.acc,transparent:true,opacity:.62}),dotGeo=new THREE.CircleGeometry(1,24),dotMat=new THREE.MeshBasicMaterial({color:COL.acc,side:THREE.DoubleSide});
 function arcCurve(a,b){const ang=a.angleTo(b),lift=.035+.2*ang/Math.PI,p=[];for(let i=0;i<=24;i++){const t=i/24;p.push(a.clone().lerp(b,t).normalize().multiplyScalar(1.004+lift*Math.sin(Math.PI*t)))}return new THREE.CatmullRomCurve3(p)}
 function clearArcs(){for(const a of arcs){if(a.tube){arcGroup.remove(a.tube);a.tube.geometry.dispose()}arcGroup.remove(a.dot)}arcs=[]}
-function buildArcs(){clearArcs();if(!sel)return;const g=G.ev[sel.id],sp=ctyAt(sel,hour),dst=g.place?ll(g.place[1],g.place[2]):null;
- for(const s of sp){const a={c:s[0],h:s[1],p:1,landed:true,tube:null};
+// Outside the play each line runs from a country to the place the story is about. In the play (play=true) each line runs to a newcomer from the
+// country that already had the story: the one with the most articles in the hour before, or the country of the first report during the first hour.
+function buildArcs(play){clearArcs();if(!sel)return;const g=G.ev[sel.id],sp=ctyAt(sel,hour),place=g.place?ll(g.place[1],g.place[2]):null,at=new Map(sp.filter(s=>s[2]!=null).map(s=>[s[0],ll(s[2],s[3])])),X=play?spreadOf(sel):null,F=play?firstReport(sel):null;
+ for(const s of sp){const a={c:s[0],h:s[1],p:1,landed:true,tube:null};let dst=place;
+  if(play){const holder=s[1]>0&&X[s[1]-1].lead&&X[s[1]-1].lead!==s[0]&&at.has(X[s[1]-1].lead)?X[s[1]-1].lead:F&&F.c!==s[0]?F.c:null;dst=holder&&at.has(holder)?at.get(holder):null;a.from=holder}
   if(s[2]!=null){const src=ll(s[2],s[3]);a.src=src;a.dot=new THREE.Mesh(dotGeo,dotMat);onSurface(a.dot,src,1.004,.009);arcGroup.add(a.dot);
-   if(dst&&src.distanceTo(dst)>.04){a.tube=new THREE.Mesh(new THREE.TubeGeometry(arcCurve(src,dst),TSEG,.0026,TRAD,false),arcMat);arcGroup.add(a.tube)}}
+   a.rip=play?src:place;if(dst&&src.distanceTo(dst)>.04){a.tube=new THREE.Mesh(new THREE.TubeGeometry(play?arcCurve(dst,src):arcCurve(src,dst),TSEG,.0026,TRAD,false),arcMat);arcGroup.add(a.tube)}}
   else{a.dot=new THREE.Object3D();arcGroup.add(a.dot)}
   arcs.push(a)}}
 function drawArcs(){for(const a of arcs){const e=a.p<=0?0:a.p>=1?1:1-Math.pow(1-a.p,2);a.dot.visible=a.p>0;if(a.dot.isMesh)a.dot.scale.setScalar(.009*Math.min(1,a.p*5));if(a.tube){a.tube.visible=e>0;a.tube.geometry.setDrawRange(0,Math.round(e*TSEG)*TRAD*6)}}}
@@ -441,13 +473,14 @@ const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,clamp=(v,a,b)=>Math.max(a,Math
 function size(){W=innerWidth;H=innerHeight;renderer.setPixelRatio(DPR);renderer.setSize(W,H,false);ov.width=W*DPR;ov.height=H*DPR;cam.aspect=W/H;layout()}
 const narrow=()=>W<=760;let sheetPos='half';
 // phone: the card is a bottom sheet with three positions
-let peekH=128;const sheetVis=(pos=sheetPos)=>pos==='peek'?peekH:pos==='half'?Math.round(H*.5):H-60;
+let peekH=128;// A story's full position stops a fifth of the way down, leaving the globe as a strip above it. About and other panels use the whole height.
+const STRIP=.2,stripOn=()=>narrow()&&sheetPos==='full'&&!!sel&&!panel&&$('#card').classList.contains('in'),sheetVis=(pos=sheetPos)=>pos==='peek'?peekH:pos==='half'?Math.round(H*.5):sel&&!panel?H-Math.round(H*STRIP):H-60;
 function setSheet(pos){sheetPos=pos;const c=$('#card');if(!narrow()){c.style.removeProperty('--ty');const i=c.querySelector('.in');if(i)i.style.height='';return}
  const hd=c.querySelector('.head'),bk=c.querySelector('.backb');peekH=hd?26+hd.offsetHeight+20+(bk?bk.offsetHeight+4:0):128;const vis=sheetVis();c.style.setProperty('--ty',(H-60-vis)+'px');const i=c.querySelector('.in');if(i){i.style.height=(vis-26)+'px';i.style.overflowY=pos==='peek'?'hidden':'auto';if(pos==='peek')i.scrollTop=0}layout()}
-function layout(){const nw=narrow(),cardOn=$('#card').classList.contains('in');document.body.classList.toggle('sheet',cardOn);
- const pe=$('#pl'),L=nw?0:360,Rr=nw?0:cardOn||brief?470:0,T=nw?(cardOn&&!plOpen()?92:58):78,aw=W-L-Rr;if(plOpen()&&!nw)pe.style.width=clamp(aw-20,320,520)+'px';else pe.style.width='';
- const po=plOpen()?pe.offsetHeight+12:0,B=nw?(brief?$('#brief').offsetHeight+8:cardOn?Math.min(sheetVis(),Math.round(H*.5))+8+po:128):po?22+po:86,ah=H-T-B;lay.B=B;
- lay.tcx=L+aw/2;lay.tcy=T+ah/2;lay.tR=Math.max(60,Math.min(aw,ah)*(nw?.47:.44));if(lay.first){lay.cx=lay.tcx;lay.cy=lay.tcy;lay.R=lay.tR;lay.first=false}}
+function layout(){const nw=narrow(),cardOn=$('#card').classList.contains('in'),strip=stripOn()&&!plOpen();document.body.classList.toggle('sheet',cardOn);document.body.classList.toggle('strip',strip);
+ const pe=$('#pl'),sOn=!nw&&cardOn&&!!slot&&!!sel&&!panel,L=nw?0:sOn?24:360,Rr=nw?0:cardOn||brief?470+(sOn?slotSize().w+16:0):0,T=nw?(strip?54:cardOn&&!plOpen()?92:58):78,aw=W-L-Rr;if(plOpen()&&!nw)pe.style.width=clamp(aw-20,320,520)+'px';else pe.style.width='';
+ const po=plOpen()?pe.offsetHeight+12:0,B=nw?(brief?$('#brief').offsetHeight+8:strip?sheetVis()+4:cardOn?Math.min(sheetVis(),Math.round(H*.5))+8+po:128):po?22+po:86,ah=H-T-B;lay.B=B;
+ lay.tcx=L+aw/2;lay.tcy=T+ah/2;lay.tR=strip?Math.max(36,ah*.48):Math.max(60,Math.min(aw,ah)*(nw?.47:.44));if(lay.first){lay.cx=lay.tcx;lay.cy=lay.tcy;lay.R=lay.tR;lay.first=false}}
 function flyTo(lat,lon,dur=1200){const tl=clamp(lat-4,-66,66);if(RM){view.lat=tl;view.lon=lon;return}fly={lat0:view.lat,lon0:view.lon,lat1:tl,dlon:((lon-view.lon+540)%360)-180,t0:performance.now(),dur}}
 function touch(){lastTouch=performance.now();endOpening()}
 function camera(t,dt){
@@ -481,35 +514,45 @@ function leads(e){if(LEAD.has(e.id))return LEAD.get(e.id);const byh=[],out=[];fo
  let prev=null;byh.forEach((rs,h)=>{const g=new Map();for(const r of rs){const k=wkey(r[4]);if(!g.has(k))g.set(k,{r,o:new Set(),k});g.get(k).o.add(r[2])}
   let best=null;for(const v of g.values())if(!best||v.o.size>best.o.size)best=v;out[h]={r:best.r,n:best.o.size,chg:best.k!==prev};prev=best.k});LEAD.set(e.id,out);return out}
 const titleRow=e=>{if(!ROWS.has(e.id)&&e.tr)return[null,e.tr[3],idx(DOMI,D.doms,e.tr[2]),e.tr[0],e.tr[1]];const rs=ROWS.get(e.id).map(i=>D.rows[i]);return rs.find(r=>r[4]===e.title)||leads(e).filter(Boolean).pop().r};
-function buildSteps(e,scale,S){const steps=[];
+// The first report: the earliest headline in the story whose outlet has a known country (earliest hour; within an hour, the earliest batch, then file order).
+const FIRSTR=new Map();
+function firstReport(e){if(FIRSTR.has(e.id))return FIRSTR.get(e.id);let best=null;for(const i of ROWS.get(e.id)||[]){const r=D.rows[i],c=D.cts[r[5]];if(!c||c==='Unknown')continue;if(!best||r[1]<best[1]||(r[1]===best[1]&&String(r[0])<String(best[0])&&String(r[0]).length===String(best[0]).length))best=r}
+ const sp=best&&G.ev[e.id].spread.find(x=>x[0]===D.cts[best[5]]&&x[2]!=null),o=best&&sp?{r:best,c:sp[0],h:best[1],lat:sp[2],lon:sp[3]}:null;FIRSTR.set(e.id,o);return o}
+// What the story card shows follows the play: the hour being played, "now" at the end, and -1 while the play is in the week before.
+const cardAt=()=>{if(!plOpen()||pl.e!==sel)return hour;const s=pl.steps[pl.i];return s.k==='hour'||s.k==='first'?s.h:s.k==='end'?hour:-1};
+function buildSteps(e,scale,S,quick){const steps=[];
  if(scale==='week'&&S.beats.length){const byd=new Map(S.beats.map(b=>[b.d,b])),i0=HDAYS.findIndex(d=>byd.has(d)),mx=Math.max(e.today_kw,1,...HDAYS.map((d,i)=>byd.has(d)?weekN(e,i):0));
   HDAYS.forEach((d,i)=>{if(i<i0)return;const b=byd.get(d);steps.push(b?{k:'day',d,i,b,kk:clamp(Math.sqrt(weekN(e,i)/mx),.2,1),dur:3400}:{k:'quiet',d,i,kk:.12,dur:600})})}
- const h0=firstHour(e),L=leads(e);let cur=null;if(h0>=0)for(let h=h0;h<=hour;h++){const l=L[h];if(l)cur=l;const mv=!!spreadOf(e)[h].moved;steps.push({k:'hour',h,l:cur,chg:!!(l&&l.chg),dur:mv?2600:l&&l.chg?2200:450})}
+ const h0=firstHour(e),L=leads(e),F=quick?null:firstReport(e);if(F&&F.h<=hour)steps.push({k:'first',h:F.h,F,dur:2000});
+ let cur=null;if(h0>=0)for(let h=h0;h<=hour;h++){const l=L[h];if(l)cur=l;const mv=!!spreadOf(e)[h].moved;steps.push({k:'hour',h,l:cur,chg:!!(l&&l.chg),dur:mv?2600:l&&l.chg?2200:450})}
  steps.push({k:'end',dur:4500});return steps}
 let pl=null,plSpeed='normal';const SPEEDS={slow:.5,normal:1,fast:2},plOpen=()=>!!(pl&&!pl.quick);
-function startPlay(scale,opt={}){if(!sel||artsAt(sel,hour)===0)return;const e=sel,S=soFar(e),g=G.ev[e.id];if(scale!=='day'&&scale!=='week')scale=S.beats.length?'week':'day';if(!S.beats.length)scale='day';
- if(!arcs.length)buildArcs();const steps=buildSteps(e,scale,S);pl={e,S,scale,steps,i:0,t:0,paused:false,done:false,quick:!!opt.quick,kT:0,dst:g.place?ll(g.place[1],g.place[2]):null};
+function startPlay(scale,opt={}){if(!sel||artsAt(sel,hour)===0)return;if(slot){slot=null;renderCard()}const e=sel,S=soFar(e),g=G.ev[e.id];if(scale!=='day'&&scale!=='week')scale='day';if(!S.beats.length)scale='day';
+ const steps=buildSteps(e,scale,S,!!opt.quick);if(!opt.quick)buildArcs(true);else if(!arcs.length)buildArcs();pl={e,S,scale,steps,i:0,t:0,paused:false,done:false,quick:!!opt.quick,kT:0,dst:g.place?ll(g.place[1],g.place[2]):null};
  if(pl.quick){const hs=steps.filter(s=>s.k==='hour'),tot=hs.length<2&&ctyAt(e,hour).length<3?3000:8000;hs.forEach(s=>s.dur=tot*.86/hs.length);steps[steps.length-1].dur=tot*.14}
  arcs.forEach(a=>{a.p=0;a.on=false;a.landed=false});$('#conn').classList.remove('in');plShow();
  let at=0;if(opt.d){const i=steps.findIndex(s=>s.d===opt.d);if(i>=0)at=i}
  if(RM&&!pl.quick){enterStep(steps.length-1,true);pl.done=true;plText()}else enterStep(at,true);
  if(!pl.quick){narrow()?setSheet('peek'):layout()}}
 function enterStep(i,jump){const p=pl,s=p.steps[i],e=p.e;p.i=i;p.t=0;p.done=false;
- for(const a of arcs){a.on=s.k==='end'||(s.k==='hour'&&a.h<=s.h);if(!a.on){a.p=0;a.landed=false}else if(jump&&(s.k==='end'||a.h<s.h)){a.p=1;a.landed=true}}
- p.kT=s.k==='hour'?Math.sqrt(artsAt(e,s.h)/Math.max(1,artsAt(e,hour))):s.k==='end'?1:s.kk;
- if(s.k==='end'){setSun(hour);lifeDot(hour)}else if(s.k!=='hour')lifeDot(0);plText()}
+ for(const a of arcs){a.on=s.k==='end'||(s.k==='hour'&&a.h<=s.h)||(s.k==='first'&&a.c===s.F.c);if(!a.on){a.p=0;a.landed=false}else if(jump&&(s.k==='end'||a.h<s.h)){a.p=1;a.landed=true}}
+ if(s.k==='first'&&!p.quick){flyTo(s.F.lat,s.F.lon,900);p.rip=0}if(s.k==='end'&&!p.quick&&p.steps.some(x=>x.k==='first')){const pp=placeOf(e);if(pp>=0)flyTo(PL[pp].lat,PL[pp].lon,1200)}
+ p.kT=s.k==='hour'||s.k==='first'?Math.sqrt(artsAt(e,s.h)/Math.max(1,artsAt(e,hour))):s.k==='end'?1:s.kk;
+ if(!p.quick&&sel===e)renderCard();
+ if(s.k==='end'){setSun(hour);lifeDot(hour)}else if(s.k==='first'||s.k==='hour'){setSun(s.h);lifeDot(s.h)}else lifeDot(0);plText()}
 function stepPlay(t,dt){if(!pl)return;const p=pl;
- for(const a of arcs)if(a.on&&a.p<1){a.p=Math.min(1,a.p+dt/800);if(a.p>=1&&!a.landed){a.landed=true;if(a.tube&&p.dst)ripple(p.dst,t)}}
+ for(const a of arcs)if(a.on&&a.p<1){a.p=Math.min(1,a.p+dt/800);if(a.p>=1&&!a.landed){a.landed=true;if(a.tube&&(a.rip||p.dst))ripple(a.rip||p.dst,t)}}
  spreadK+=(p.kT-spreadK)*(1-Math.exp(-dt/320));if(p.paused||p.done)return;
  const s=p.steps[p.i];p.t+=dt*(p.quick?1:SPEEDS[plSpeed]);
  if(s.k==='hour'){const u=clamp(p.t/s.dur,0,1);setSun(s.h+u);lifeDot(Math.min(hour,s.h+u))}
+ if(s.k==='first'&&p.t>=p.rip){ripple(ll(s.F.lat,s.F.lon),t);p.rip+=650}
  if(p.t>=s.dur){if(p.i<p.steps.length-1)enterStep(p.i+1);else{p.done=true;plText();showConn();if(p.quick)setTimeout(()=>{if(pl===p)closePlay()},1600)}}}
-function closePlay(quiet){const was=pl;pl=null;$('#pl').classList.remove('in');document.body.classList.remove('playing');spreadK=1;arcs.forEach(a=>{a.p=1;a.on=true;a.landed=true});setSun(hour);lifeDot(hour);
- if(quiet)return;playBtn();markTl();if(sel)showConn();if(was&&!was.quick){narrow()?setSheet('half'):layout()}}
+function closePlay(quiet){const was=pl;pl=null;$('#pl').classList.remove('in');document.body.classList.remove('playing');spreadK=1;if(was&&!was.quick&&sel&&!quiet)buildArcs();arcs.forEach(a=>{a.p=1;a.on=true;a.landed=true});setSun(hour);lifeDot(hour);
+ if(quiet)return;if(was&&!was.quick&&sel)renderCard();playBtn();markTl();if(sel)showConn();if(was&&!was.quick){narrow()?setSheet('full'):layout()}}
 function togglePlay(){if(!plOpen())return startPlay();if(pl.done)return startPlay(pl.scale);pl.paused=!pl.paused;plText()}
 function seek(i){if(!plOpen())return;const was=pl.done;enterStep(clamp(i,0,pl.steps.length-1),true);if(was)pl.paused=false;plText()}
 function plShow(){const p=pl,el=$('#pl');el.classList.toggle('quick',p.quick);
- if(!p.quick){const mxh=Math.max(...p.e.hraw,1);$('#plbar').innerHTML=p.steps.map((s,i)=>s.k==='end'?'':`<i data-i="${i}" class="${s.k==='hour'?'':'d'}" style="height:${s.k==='hour'?Math.max(12,Math.round(100*p.e.hraw[s.h]/mxh)):Math.round(100*s.kk)}%"></i>`+(s.k!=='hour'&&p.steps[i+1].k==='hour'?'<i class=gap></i>':'')).join('');
+ if(!p.quick){const mxh=Math.max(...p.e.hraw,1);const isH=s=>s.k==='hour'||s.k==='first';$('#plbar').innerHTML=p.steps.map((s,i)=>s.k==='end'?'':`<i data-i="${i}" class="${isH(s)?'':'d'}" style="height:${isH(s)?Math.max(12,Math.round(100*p.e.hraw[s.h]/mxh)):Math.round(100*s.kk)}%"></i>`+(!isH(s)&&isH(p.steps[i+1])?'<i class=gap></i>':'')).join('');
   {const nd=p.steps.filter(s=>s.k==='day'||s.k==='quiet').length,nh=p.steps.filter(s=>s.k==='hour').length;$('#plax').innerHTML=(nd?'<span>The week before</span>':'')+'<span>Today, hour by hour</span>'}
   for(const b of el.querySelectorAll('[data-sc]')){b.classList.toggle('on',b.dataset.sc===p.scale);b.disabled=b.dataset.sc==='week'&&!p.S.beats.length}
   for(const b of el.querySelectorAll('[data-sp]'))b.classList.toggle('on',b.dataset.sp===plSpeed)}
@@ -519,6 +562,7 @@ function plText(){const p=pl,s=p.steps[p.i],e=p.e,k=$('#plk'),big=$('#plbig'),sr
  big.classList.toggle('dimmed',s.k==='quiet');
  if(s.k==='day'){const ago=HDAYS.length-s.i;k.textContent=`${dlabel(s.d)} · ${num(ago)} day${ago>1?'s':''} before`;big.textContent=s.b.big;src.innerHTML=s.b.t!==s.b.big?`${A(s.b.u,s.b.t)} · ${esc(s.b.o)}`:A(s.b.u,'Read at '+s.b.o)}
  else if(s.k==='quiet'){k.textContent=`${dlabel(s.d)} · quiet`;src.textContent='No new chapter found on this day.'}
+ else if(s.k==='first'){const r=s.F.r;k.textContent=`First report · ${HRS[s.h]}`;big.textContent=`First reported in ${cn(s.F.c)}, ${HRS[s.h].replace(/^.* (\d\d:\d\d UTC)$/,'$1')}, by ${D.doms[r[2]]}`;src.innerHTML=`${A(r[3],r[4])}${s.h===0?` · The earliest report ${LIVE?'in the last 24 hours':'in this day of data'}; the story may have begun before it.`:''}`}
  else if(s.k==='hour'){const n=ctyAt(e,s.h).length,a=artsAt(e,s.h);k.textContent=`${HRS[s.h]} · ${n} ${n===1?'country':'countries'} · ${a} article${a===1?'':'s'}`;const X=spreadOf(e)[s.h],mv=X.moved;big.textContent=s.l.r[4];src.innerHTML=`${mv?`<b class=mv>The centre of the story moves from ${esc(cn(mv[0]))} to ${esc(cn(mv[1]))}.</b> `:X.lead&&X.cnt.size>1?`Most articles so far: ${esc(cn(X.lead))}, ${X.cnt.get(X.lead)} · `:''}Leading headline this hour${s.l.n>1?', carried by '+s.l.n+' outlets':''} · ${A(s.l.r[3],'Read at '+D.doms[s.l.r[2]])}`}
  else{const r=titleRow(e);k.textContent=`Where it stands · ${HRS[hour]}`;big.textContent=p.S.today;src.innerHTML=`${A(r[3],r[4])} · ${esc(D.doms[r[2]])}`}
  for(const b of $('#plbar').querySelectorAll('[data-i]')){const i=+b.dataset.i;b.classList.toggle('p',i<p.i);b.classList.toggle('c',i===p.i)}
@@ -526,7 +570,9 @@ function plText(){const p=pl,s=p.steps[p.i],e=p.e,k=$('#plk'),big=$('#plbig'),sr
  $('#plpp').textContent=p.done?'↻':p.paused?'▶':'❚❚';playBtn();markTl()}
 function playBtn(){const b=$('#watch');if(b)b.innerHTML=plOpen()?(pl.done?'↻ &nbsp;Play again':pl.paused?'▶ &nbsp;Resume':'❚❚ &nbsp;Pause'):'▶ &nbsp;Play the story'}
 function markTl(){const t=$('#card .tl');if(!t)return;const s=plOpen()?pl.steps[pl.i]:null;let cur=null;for(const li of t.children){const on=!!s&&(s.k==='day'?li.dataset.d===s.d:s.k!=='quiet'&&li.classList.contains('now'));li.classList.toggle('cur',on);if(on)cur=li}
- if(cur&&!narrow()){const c=$('#card'),r=cur.getBoundingClientRect(),cr=c.getBoundingClientRect();if(r.top<cr.top+50||r.bottom>cr.bottom-10)c.scrollTop+=r.top-cr.top-120}}
+ const life=s&&(s.k==='hour'||s.k==='first')?$('#card .life'):null;
+ if(life&&!narrow()){const c=$('#card'),r=life.getBoundingClientRect(),cr=c.getBoundingClientRect();if(r.bottom>cr.bottom-12||r.top<cr.top+40)c.scrollTop+=Math.min(r.top-cr.top-60,r.bottom-cr.bottom+16)}
+ else if(cur&&!narrow()){const c=$('#card'),r=cur.getBoundingClientRect(),cr=c.getBoundingClientRect();if(r.top<cr.top+50||r.bottom>cr.bottom-10)c.scrollTop+=r.top-cr.top-120}}
 {const el=$('#pl'),bar=$('#plbar');let dr=false;const at=ev=>{const bs=[...bar.querySelectorAll('[data-i]')];if(!bs.length)return;let best=0,bd=1e9;bs.forEach(b=>{const r=b.getBoundingClientRect(),d=Math.abs(ev.clientX-(r.left+r.width/2));if(d<bd){bd=d;best=+b.dataset.i}});if(pl&&best!==pl.i)seek(best)};
  bar.addEventListener('pointerdown',ev=>{dr=true;bar.setPointerCapture(ev.pointerId);at(ev)});bar.addEventListener('pointermove',ev=>{if(dr)at(ev)});bar.addEventListener('pointerup',()=>dr=false);bar.addEventListener('pointercancel',()=>dr=false);
  bar.addEventListener('keydown',ev=>{if(ev.key==='ArrowRight'||ev.key==='ArrowLeft'){ev.stopPropagation();ev.preventDefault();if(pl)seek(pl.i+(ev.key==='ArrowRight'?1:-1))}});
@@ -541,7 +587,10 @@ function showConn(){const c=$('#conn');if(!sel||!G.ev[sel.id].cats.length){c.cla
  c.innerHTML=`<div class=k>Connected to</div><div class=bs>${G.cats.map((n,i)=>on.has(i)?`<span class="b on" data-c="${i}" title="Tagged in ${Math.round(on.get(i)[1]*100)}% of its articles, ${on.get(i)[2]} times the usual rate">${esc(n)}</span>`:W<1100?'':`<span class=b title="${esc(n)}"></span>`).join('')}</div>`;
  connFor=sel.id;c.classList.add('in')}
 // During the play: each country's articles so far, beside its dot. At most six labels (the centre, countries new this hour, then the largest), and none that would overlap another.
-function playLabels(){if(!plOpen()||!sel)return;const s=pl.steps[pl.i];if(s.k!=='hour'&&s.k!=='end')return;const h=s.k==='hour'?s.h:hour,x=spreadOf(sel)[h],boxes=[],fs=13*DPR;
+function playLabels(){if(!plOpen()||!sel)return;const s=pl.steps[pl.i];
+ if(s.k==='first'){const v=ll(s.F.lat,s.F.lon);if(!front(v,.05))return;const[sx,sy]=scr(v),t=s.F.c+'  first report',fs=13*DPR,hh=24*DPR;ox.font=`600 ${fs}px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif`;ox.textBaseline='middle';const w=ox.measureText(t).width+18*DPR,bx=Math.min(sx*DPR+12*DPR,ov.width-w-6*DPR),by=sy*DPR-hh/2;
+  ox.strokeStyle='#3f5bd8';ox.lineWidth=2.5*DPR;ox.beginPath();ox.arc(sx*DPR,sy*DPR,9*DPR,0,7);ox.stroke();ox.fillStyle='#3f5bd8';ox.shadowColor='rgba(70,56,30,.18)';ox.shadowBlur=6*DPR;ox.beginPath();ox.roundRect(bx,by,w,hh,hh/2);ox.fill();ox.shadowBlur=0;ox.fillStyle='#fff';ox.fillText(t,bx+9*DPR,by+hh/2+DPR*.5);return}
+ if(s.k!=='hour'&&s.k!=='end')return;const h=s.k==='hour'?s.h:hour,x=spreadOf(sel)[h],boxes=[],fs=13*DPR;
  const list=arcs.filter(a=>a.on&&a.src&&a.p>.15&&x.cnt.has(a.c)&&front(a.src,.15)).sort((a,b)=>(b.c===x.lead)-(a.c===x.lead)||(b.h===h)-(a.h===h)||x.cnt.get(b.c)-x.cnt.get(a.c));
  ox.font=`600 ${fs}px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif`;ox.textBaseline='middle';let n=0;
  for(const a of list){if(n>=6)break;const[sx,sy]=scr(a.src),t=a.c+'  '+x.cnt.get(a.c),w=ox.measureText(t).width+16*DPR,hh=22*DPR,bx=Math.min(sx*DPR+9*DPR,ov.width-w-6*DPR),by=sy*DPR-hh/2;
@@ -611,12 +660,12 @@ gl.addEventListener('pointermove',e=>{const dx0=e.clientX-lay.cx,dy0=e.clientY-l
  if(drag&&drag.id===e.pointerId){const dx=e.clientX-drag.x,dy=e.clientY-drag.y;drag.moved+=Math.abs(dx)+Math.abs(dy);const k=57.3/(lay.R*view.zoom);view.lon-=dx*k;view.lat=clamp(view.lat+dy*k,-80,80);drag.x=e.clientX;drag.y=e.clientY;lastTouch=performance.now();setHover(-1);return}
  if(e.pointerType==='mouse'&&!opening)setHover(nearest(e.clientX,e.clientY))});
 function setHover(i){if(i===hoverP&&cardP<0)return;hoverP=i;cardP=-1;gl.classList.toggle('point',i>=0);if(i>=0){hovLabel(i);$('#hov').classList.add('in')}else $('#hov').classList.remove('in')}
-const up=e=>{ptrs.delete(e.pointerId);gl.classList.remove('grab');if(ptrs.size<2)pinch=0;if(ptrs.size){drag=null;return}if(drag&&drag.moved<7){const i=nearest(e.clientX,e.clientY);if(i>=0)pickPlace(i)}drag=null};
+const up=e=>{ptrs.delete(e.pointerId);gl.classList.remove('grab');if(ptrs.size<2)pinch=0;if(ptrs.size){drag=null;return}if(drag&&drag.moved<7){if(stripOn()){setSheet('peek');drag=null;return}const i=nearest(e.clientX,e.clientY);if(i>=0)pickPlace(i)}drag=null};
 gl.addEventListener('pointerup',up);gl.addEventListener('pointercancel',e=>{ptrs.delete(e.pointerId);drag=null});
 gl.addEventListener('pointerleave',()=>{overGlobe=false;setHover(-1)});
 gl.addEventListener('wheel',e=>{e.preventDefault();touch();view.zoom=clamp(view.zoom*(e.deltaY>0?.92:1.09),.6,3.2)},{passive:false});
 addEventListener('keydown',e=>{if(['Shift','Control','Alt','Meta'].includes(e.key))return;touch();if(brief&&!/INPUT|SELECT/.test(document.activeElement.tagName)){if(e.key==='Escape'){closeBrief();return}if(['ArrowDown','ArrowRight',' ','PageDown'].includes(e.key)){briefStep(1);e.preventDefault();return}if(['ArrowUp','ArrowLeft','PageUp'].includes(e.key)){briefStep(-1);e.preventDefault();return}}
- if(e.key==='Escape'){if(plOpen())closePlay();else if(panel)closePanel();else if(sel||selPlace!=null)closeCard()}
+ if(e.key==='Escape'){if(plOpen())closePlay();else if(slot&&!narrow())setSlot(slot==='cards'?null:'cards');else if(panel)closePanel();else if(sel||selPlace!=null)closeCard()}
  if(e.key===' '&&plOpen()&&!/INPUT|SELECT|BUTTON|A/.test(document.activeElement.tagName)){togglePlay();e.preventDefault()}
  if((e.key==='ArrowRight'||e.key==='ArrowLeft')&&!/INPUT|SELECT/.test(document.activeElement.tagName)){const o=[...D.events].sort(SORTS[sortBy][1]),i=sel?o.indexOf(sel):-1,n=o.length;pick(o[e.key==='ArrowRight'?(i+1)%n:(i-1+n)%n].id);e.preventDefault()}});
 for(const id of['#list','#card','#time','#top','#cap','#pl','#brief'])$(id).addEventListener('pointerenter',()=>overCard=true),$(id).addEventListener('pointerleave',()=>overCard=false);
@@ -645,6 +694,11 @@ $('#list').addEventListener('pointerover',ev=>{if(ev.pointerType!=='mouse')retur
 
 // ---------- right: the story card ----------
 const link=r=>`<div class=hl><a href="${esc(r[3])}" target=_blank rel=noopener>${esc(r[4])}</a><div class=m>${esc(D.doms[r[2]])} · ${esc(D.cts[r[5]])} · ${HRS[r[1]]}${r[9]?'':' · <span class=warn>reprint</span>'}</div></div>`;
+// A group of headlines (one country, one day): closed until clicked, then GSTEP headlines and "Show N more". Which groups are open is kept in
+// gopen and how many are shown in gshow, so drawing the card again never opens or closes a group by itself. Separate reports come before reprints.
+const GFIRST=5,GSTEP=10;
+function groupHtml(k,label,rs,note,fn){const on=gopen.has(k),n=Math.min(rs.length,gshow.get(k)||GFIRST),left=rs.length-n;
+ return `<div class="grp ${on?'on':''}"><button class=grph data-g="${esc(k)}" aria-expanded="${on}"><span>${label}</span><span class=pm>${on?'–':'+'}</span></button>${on?`<div class=grpb>${note||''}${(fn?rs:[...rs].sort((a,b)=>b[9]-a[9]||a[1]-b[1])).slice(0,n).map(fn||link).join('')}${left>0?`<button class=gmore data-gm="${esc(k)}">Show ${Math.min(GSTEP,left)} more <span>(${left} not shown)</span></button>`:''}</div>`:''}</div>`}
 const statusTag=e=>`<span class=chip>${esc(e.status)}</span>`;
 // the life curve: hourly headlines, lightly smoothed (each hour averaged with its neighbours, weights 1-2-1) so the shape reads at a glance
 let LIFE=null;
@@ -663,24 +717,24 @@ function soFarHtml(e){const S=soFar(e),r=titleRow(e),byd=new Map(S.beats.map(b=>
  return `<div class=sofar><div class=lbl>The story so far</div>${S.arc?`<p class=arcline>${esc(S.arc)}</p>`:''}${S.beats.length?'':`<p class=arcline>New this week. No earlier chapter was found in the seven days before.</p>`}${S.kw&&S.beats.length?`<p class=note style="margin-top:6px">Earlier headlines that share this story's key words. They were not checked as the same story.</p>`:''}
  <ol class=tl>${S.beats.map(b=>`<li data-d="${b.d}"><span class=dt>${dlabel(b.d)}${S.beats.length>1&&HDAYS[busy]===b.d&&mx>e.today_kw?tag:''}</span><b>${esc(b.big)}</b><span class=m>${b.t!==b.big?A(b.u,b.t)+' · ':''}${b.t!==b.big?esc(b.o):A(b.u,'Read at '+b.o)}</span></li>`).join('')}
  <li class=now><span class=dt>Where it stands · ${HRS[LAST].replace(/ \d\d:\d\d UTC/,'')}${S.beats.length&&mx<=e.today_kw?tag:''}</span><b>${esc(S.today)}</b><span class=m>${A(r[3],r[4])} · ${esc(D.doms[r[2]])}</span></li></ol></div>`}
-function storyCard(e){const g=G.ev[e.id],L=LV.get(e.id),ph=phase(e,hour),n=ctyAt(e,hour).length,arts=artsAt(e,hour);
+function storyCard(e){const g=G.ev[e.id],L=LV.get(e.id),at=cardAt(),pre=at<0,playing=plOpen()&&pl.e===e&&pl.steps[pl.i].k!=='end',hr=pre?hour:at,ph=pre?{n:0}:phase(e,hr),n=pre?0:ctyAt(e,hr).length,arts=pre?0:artsAt(e,hr),ps=playing?pl.steps[pl.i]:null;
  let h=`${fromBrief?'<button class=backb id=backbrief>← Back to the Brief</button>':''}<div class=head><div class="lvb lv${L.n}" title="${lvt(L)} (of 5)"><small>Level</small><b>${L.n}</b></div><div><div class=lvn>${lvt(L)}</div><h2>${esc(e.title)}</h2></div></div>
- <div class=sum>${sumHtml(e,hour)}</div>
- <div class=nums><div><b>${n}</b><span>${n===1?'country':'countries'}</span></div><div><b>${arts}</b><span>${arts===1?'article':'articles'}</span></div><div><b>${shareAt(e,hour)}</b><span>of all news</span></div></div>
- <p class=own>${arts?`<b>${arts}</b> article${arts===1?'':'s'}, from <b>${ownAt(e,hour)}</b> newsroom${ownAt(e,hour)===1?"'s":"s'"} own reporting`:''}</p>
- <div class=btns><button class="btn pri" id=watch>▶ &nbsp;Play the story</button><button class="btn sec" id=moreb>${moreOpen?'Less detail':'More detail'}</button></div>
+ <div class=sum>${sumHtml(e,pre?hour:hr)}</div>
+ <div class=nums><div><b>${n}</b><span>${n===1?'country':'countries'}</span></div><div><b>${arts}</b><span>${arts===1?'article':'articles'}</span></div><div><b>${pre?'0%':shareAt(e,hr)}</b><span>of all news</span></div></div>
+ <p class=own>${arts?`<b>${arts}</b> article${arts===1?'':'s'}, from <b>${ownAt(e,hr)}</b> newsroom${ownAt(e,hr)===1?"'s":"s'"} own reporting`:''}</p>
+ <div class=btns><button class="btn pri" id=watch>▶ &nbsp;Play the story</button><button class="btn sec" id=moreb>${slot&&!narrow()?'Less detail':'More detail'}</button></div>
  ${soFarHtml(e)}
- ${startedHtml(e,hour)}
- <div class=life><div class=lbl>Where it is in its life</div>${lifeSvg(e)}<div class=ax><span>${HRS[0].replace(' UTC','')}</span><span>${hour<LAST?'clock: '+HRS[hour]:HRS[LAST]}</span></div>
+ ${startedHtml(e,hr)}
+ <div class=life><div class=lbl>Where it is in its life</div>${lifeSvg(e)}<div class=ax><span>${HRS[0].replace(' UTC','')}</span><span>${playing?(pre?'playing: the week before':`playing ${HRS[hr].replace(/^.* (\d\d:\d\d UTC)$/,'$1')} · ${n} ${n===1?'country':'countries'} · ${arts} article${arts===1?'':'s'}`):hour<LAST?'clock: '+HRS[hour]:HRS[LAST]}</span></div>
  <div class=phases>${PH.map((p,i)=>`<span class="${ph.n===i+1?'on':ph.n>i+1?'was':''}">${p}</span>`).join('')}</div>
- ${ph.n?`<p class=pline><b>Phase ${ph.n} of 4: ${PH[ph.n-1].toLowerCase()}.</b> ${ph.t}</p>`:'<p class=pline>No headlines yet at this hour on the clock.</p>'}
+ ${pre?`<p class=pline><b>${dlabel(ps.d)}, in the week before.</b> The curve and the counts above start when the play reaches the last 24 hours.</p>`:ph.n?`<p class=pline><b>Phase ${ph.n} of 4: ${PH[ph.n-1].toLowerCase()}.</b> ${ph.t}</p>`:'<p class=pline>No headlines yet at this hour on the clock.</p>'}
+ ${ps&&ps.k==='hour'&&ps.l?`<p class=pline>Leading headline at this hour: <a href="${esc(ps.l.r[3])}" target=_blank rel=noopener>${esc(ps.l.r[4])}</a></p>`:ps&&ps.k==='first'?`<p class=pline>First report: <a href="${esc(ps.F.r[3])}" target=_blank rel=noopener>${esc(ps.F.r[4])}</a></p>`:''}
  <p class=long><i>Rough estimate</i>${howLong(e)}</p></div>
 `;
  const wr=(t,l)=>l.length?`<div class=lbl>${t}</div><div class=wrow>${l.map(x=>`<button class="wchip ${seen.has(x.id)?'seen':''}" data-e="${x.id}" title="${esc(x.title)}"><span class="lv sm lv${LV.get(x.id).n}">${LV.get(x.id).n}</span><span>${esc(x.title)}</span></button>`).join('')}</div>`:'';
  h+=`<div class=wander>${wr('Nearby',nearbyOf(e))}${wr('Newest',newestOf(e))}${wr('Similar: '+(subjOf(e)>=0?esc(G.cats[subjOf(e)]).toLowerCase():''),similarOf(e))}</div>`;
- if(moreOpen)h+=`<div class=detail id=detail>${detail(e)}</div>`;return h}
-function detail(e){const g=G.ev[e.id],L=LV.get(e.id),S=SP.get(e.id),rows=ROWS.get(e.id).map(i=>D.rows[i]).sort((a,b)=>a[1]-b[1]),cop=e.rows-e.reports,shapes=Object.entries(G.shape).filter(x=>x[1].includes(e.id)).map(x=>x[0].split(':')[0]);
- const fb=(k,t,body)=>`<button class=fold data-f="${k}">${t}<span>${fold.has(k)?'–':'+'}</span></button>`+(fold.has(k)?`<div class=fbody>${body()}</div>`:'');
+ return h}
+function parts(e){const g=G.ev[e.id],L=LV.get(e.id),S=SP.get(e.id),rows=ROWS.get(e.id).map(i=>D.rows[i]).sort((a,b)=>a[1]-b[1]),cop=e.rows-e.reports,shapes=Object.entries(G.shape).filter(x=>x[1].includes(e.id)).map(x=>x[0].split(':')[0]);
  const A=()=>{const at=spreadOf(e).slice(0,hour+1),rowsH=[];let first=true;
   for(const x of at){if(x.nw.length){const nwc=x.nw.map(c=>`${esc(c)} <span class=n>${x.cnt.get(c)}</span>`).join(', '),old=tops(x.cnt,x.nw),more=x.cnt.size-x.nw.length-old.length;
     rowsH.push(`<div class=step><span>${HRS[x.h].replace(' UTC','')}</span><span><b>${first?'First seen: ':'+ '}</b>${nwc}${old.length?`<span class=by>By then: ${old.map(([c,n])=>`${esc(c)} <span class=n>${n}</span>`).join(' · ')}${more>0?` · and ${more} more`:''}</span>`:''}</span></div>`);first=false}
@@ -689,7 +743,7 @@ function detail(e){const g=G.ev[e.id],L=LV.get(e.id),S=SP.get(e.id),rows=ROWS.ge
  const T=()=>{const firstH=rows[0][1],fr=rows.filter(r=>r[1]===firstH&&r[9]).slice(0,3),lastH=rows[rows.length-1][1],lr=rows.filter(r=>r[1]===lastH&&r[9]).slice(0,3),by=new Map();rows.forEach(r=>{const c=D.cts[r[5]];if(!by.has(c))by.set(c,[]);by.get(c).push(r)});
   return `<h4>How the telling changed</h4>${g.early.length||g.late.length?`<div>Its first headlines leaned on: <b>${g.early.map(esc).join(', ')||'no distinct words'}</b>.<br>Its latest leaned on: <b>${g.late.map(esc).join(', ')||'no distinct words'}</b>.</div>`:'<div class=note>Too few headlines, or too short a span, to compare its first third with its last third.</div>'}
   <h4>First hour seen</h4>${fr.map(link).join('')}${lastH-firstH>=3?`<h4>Latest hour seen</h4>${lr.map(link).join('')}`:''}
-  <h4>How each country's outlets told it</h4><div class=note>Exact headlines, linked. Tone is an automatic score of the article's wording; below zero is negative wording.</div>`+[...by.entries()].sort((a,b)=>b[1].length-a[1].length).map(([c,rs],i)=>{const p=e.por.find(x=>x.c===c);return `<details ${i<1?'open':''}><summary>${esc(c)} · ${rs.length} headline${rs.length>1?'s':''}${p?` · tone ${p.tone>0?'+':''}${p.tone}`:''}</summary>${p&&p.w.length?`<div class=note>Leans on: ${p.w.map(esc).join(', ')}</div>`:''}${rs.map(link).join('')}</details>`}).join('')};
+  <h4>How each country's outlets told it</h4><div class=note>Click a country to see its headlines, a few at a time. Exact headlines, linked. Tone is an automatic score of the article's wording; below zero is negative wording.</div>`+[...by.entries()].sort((a,b)=>b[1].length-a[1].length).map(([c,rs])=>{const p=e.por.find(x=>x.c===c);return groupHtml('c:'+c,`${esc(c)} · ${rs.length} headline${rs.length>1?'s':''}${p?` · tone ${p.tone>0?'+':''}${p.tone}`:''}`,rs,p&&p.w.length?`<div class=note>Leans on: ${p.w.map(esc).join(', ')}</div>`:'')}).join('')};
  const C=()=>`<div>${g.cats.map(([c,s,l])=>`<span class="chip c" title="${l} times the usual rate">${esc(G.cats[c])} · ${Math.round(s*100)}%</span>`).join('')||'<span class=note>No subject stood out against the day\'s average.</span>'}</div><div class=note style="margin-top:8px">Subjects tagged in this story's articles more often than in the day's news overall (at least 1.3 times the usual rate). The percentage is the share of its articles with that tag. This is "mentioned together": it does not show that the story caused anything, and the tags are broad and noisy.</div>`;
  const N=()=>{const w=G.wiki[e.id];let s=`<h4>Level</h4><div><b>${lvt(L)}.</b> ${L.why}</div><div class=kv style="margin-top:6px"><span>Countries whose outlets carried it</span><span>${L.nc}</span><span>Hours with any headline</span><span>${L.hrs} of ${NH}</span><span>Independent reports</span><span>${L.own}</span><span>Share of the day's headlines</span><span>${(L.sh*100).toFixed(1)}%</span></div><div class=note style="margin-top:4px">The level is for the whole stored day and does not move with the clock.</div>
   <h4>Surprise</h4><div>${meter(S.n)}<b>${SLAB[S.n-1]}</b> (${S.n} of 5)</div><div style="margin-top:4px"><b>${e.today_kw}</b> headlines today match its key words, against an average of <b>${fx(S.avg)}</b> a day over the seven days before${S.s>=0?`: ${fx(2**S.s)} times its usual level`:', which is below its usual level'}.</div>
@@ -700,7 +754,61 @@ function detail(e){const g=G.ev[e.id],L=LV.get(e.id),S=SP.get(e.id),rows=ROWS.ge
   <h4>Who went looking</h4>`;
   if(w){const mx=Math.max(...w.views),last=w.views[w.views.length-1],base=w.views.slice(0,-3),avg=sum(base)/Math.max(1,base.length);s+=`<div>Wikipedia page views for <b>${esc(w.title)}</b>, daily, ${w.days[0].slice(6)}/${w.days[0].slice(4,6)} to ${w.days[w.days.length-1].slice(6)}/${w.days[w.days.length-1].slice(4,6)}.</div><div class=spark>${w.views.map((v,i)=>`<i class="${i>=w.views.length-2?'l':''}" title="${w.days[i]}: ${v.toLocaleString()}" style="height:${Math.max(2,v/mx*100)}%"></i>`).join('')}</div><div class=note>Last day in the data: ${last.toLocaleString()} views, ${(last/Math.max(1,avg)).toFixed(1)} times the earlier average of ${Math.round(avg).toLocaleString()}. Wikipedia publishes these a day late, so a story that broke today will not show yet. The page was picked automatically from names in the articles and can be the wrong one.</div>`}
   else s+=`<div class=note>No page-view series for this story. Views were fetched only for the largest stories with a named person or body in 30% or more of their articles.</div>`;return s};
- return fb('a','How it reached each country',A)+fb('t','How it was told',T)+fb('c','Connected to',C)+fb('n','The numbers behind this',N)}
+ return {a:A,t:T,c:C,n:N}}
+// ---------- the detail slot (laptop and tablet) ----------
+// "More detail" opens a second slot beside the story card: four tall cards, each with a title, a line or two and one number or small picture.
+// Clicking one turns the whole slot into that section. Headlines appear only there, in groups that start closed.
+const SECS=[['a','Where it started and how it spread'],['t','How it was told'],['s','The story so far'],['n','The numbers']];
+function slotSize(){const hS=H-108,ih=hS-50,cw=Math.round(clamp(Math.min(ih/4,(W-470-40-250-36)/4),118,190));return{cw,ch:Math.round(Math.min(ih,cw*4)),w:cw*4+36}}
+function tallCards(e){const g=G.ev[e.id],L=LV.get(e.id),S=SP.get(e.id),at=spreadOf(e).slice(0,hour+1),f=at.find(x=>x.nw.length),now=at[at.length-1],n=ctyAt(e,hour).length,F=soFar(e),cop=e.rows-e.reports,arts=artsAt(e,hour);
+ const top=now&&now.lead?[now.lead,now.cnt.get(now.lead)]:null,cum=at.map(x=>x.cnt.size),mxc=Math.max(1,...cum),pts=cum.map((v,i)=>`${(i/Math.max(1,LAST)*100).toFixed(1)},${(40-v/mxc*36).toFixed(1)}`).join(' ');
+ const wk=[...e.prior].reverse().concat([e.today_kw]),mw=Math.max(1,...wk),mh=Math.max(1,...e.hraw);
+ const body={
+  a:`<div class=big>${n}<small>${n===1?'country':'countries'} whose outlets carried it</small></div><svg viewBox="0 0 100 42" preserveAspectRatio="none" aria-hidden=true><polyline points="${pts}" fill="none" stroke="#3f5bd8" stroke-width="2" vector-effect="non-scaling-stroke"/></svg><p>${f?`First seen at <b>${HRS[f.h].replace(' UTC','')}</b> in outlets in <b>${esc(andList(f.nw.slice(0,2).map(cn).concat(f.nw.length>2?[num(f.nw.length-2)+' more']:[])))}</b>.`:'No outlet with a known country had carried it yet.'}${top?` Most articles so far: <b>${esc(cn(top[0]))}</b>.`:''}</p>`,
+  t:`<div class=big>${arts.toLocaleString()}<small>${arts===1?'article':'articles'} so far, exact headlines linked</small></div><p>${g.early.length||g.late.length?`First headlines leaned on <b>${g.early.slice(0,3).map(esc).join(', ')||'no distinct words'}</b>. The latest lean on <b>${g.late.slice(0,3).map(esc).join(', ')||'no distinct words'}</b>.`:'Too few headlines, or too short a span, to compare how the telling changed.'}</p>`,
+  s:`<div class=big>${F.beats.length||'New'}<small>${F.beats.length?(F.kw?`earlier day${F.beats.length===1?'':'s'} with headlines sharing its key words`:`earlier day${F.beats.length===1?'':'s'} on which it moved`):'this week'}</small></div><div class=viz title="Headlines matching its key words: the seven days before, then today">${wk.map((v,i)=>`<i class="${i===7?'l':''}" style="height:${Math.max(4,v/mw*100)}%"></i>`).join('')}</div><p>${F.arc?esc(F.arc):F.beats.length?'Earlier headlines share its key words.':'No earlier chapter was found in the seven days before.'}</p>`,
+  n:`<div class="lvb lv${L.n}"><small>Level</small><b>${L.n}</b></div><div class=viz title="Headlines per hour">${e.hraw.map((v,h)=>`<i class="${h===hour?'l':''}" style="height:${Math.max(4,v/mh*100)}%"></i>`).join('')}</div><p><b>${lvt(L)}.</b> Surprise: <b>${SLAB[S.n-1]}</b> (${S.n} of 5). <b>${Math.round(cop/e.rows*100)}%</b> of its headlines are reprints.</p>`};
+ return SECS.map(([k,t])=>`<button class=tcard data-s="${k}"><h3>${t}</h3>${body[k]}<span class=open>Open →</span></button>`).join('')}
+const hlink=c=>`<div class=hl><a href="${esc(c[1])}" target=_blank rel=noopener>${esc(c[0])}</a><div class=m>${esc(c[2])}</div></div>`;
+function sectionHtml(e,k){const P=parts(e);
+ if(k==='a')return `<div class=started>${startedHtml(e,hour).replace(/<button[^>]*id=spreadb[\s\S]*?<\/button>/,'')}</div>`+P.a();
+ if(k==='t')return P.t();
+ if(k==='n')return P.n()+'<h4>Subjects it is connected to</h4>'+P.c();
+ const days=(G.hist[e.id]||[]).filter(x=>x[3].length).sort((a,b)=>a[1]<b[1]?-1:1);
+ return soFarHtml(e)+`<h4>Earlier headlines, by day</h4><div class=note>Headlines from the seven days before that share this story's key words. The match is loose, so some are about other events. Click a day to see a few.</div>`+(days.length?days.map(x=>groupHtml('d:'+x[1],`${dlabel(x[1])} · ${x[2]} matching headline${x[2]===1?'':'s'}`,x[3],x[3].length<x[2]?`<div class=note>The ${x[3].length} most widely carried are kept.</div>`:'',hlink)).join(''):'<div class=note style="margin-top:6px">None on any of the seven days.</div>')}
+// On a phone the same four sections are rows on a card that slides in from the right. The story card stays as an outline on the left edge
+// (level and the start of the title); tapping it or dragging it to the right pulls the story back.
+function rowsHtml(e){const g=G.ev[e.id],L=LV.get(e.id),S=SP.get(e.id),at=spreadOf(e).slice(0,hour+1),f=at.find(x=>x.nw.length),n=ctyAt(e,hour).length,F=soFar(e),cop=e.rows-e.reports,arts=artsAt(e,hour);
+ const R={a:[n,f?`${n===1?'country':'countries'} · first seen in ${esc(andList(f.nw.slice(0,2).map(cn).concat(f.nw.length>2?[num(f.nw.length-2)+' more']:[])))}`:'no outlet with a known country yet'],
+  t:[arts.toLocaleString(),`${arts===1?'article':'articles'}${g.late.length?' · latest headlines lean on '+g.late.slice(0,2).map(esc).join(', '):''}`],
+  s:[F.beats.length||'New',F.beats.length?(F.kw?`earlier day${F.beats.length===1?'':'s'} with headlines sharing its key words`:`earlier day${F.beats.length===1?'':'s'} on which it moved`):'this week, no earlier chapter found'],
+  n:[L.n,`${lvt(L)} · surprise: ${SLAB[S.n-1]} · ${Math.round(cop/e.rows*100)}% reprints`]};
+ return SECS.map(([k,t])=>`<button class=mrow data-s="${k}"><span class="mn${k==='n'?' lv lv'+L.n:''}">${R[k][0]}</span><span class=mt><b>${t}</b><span class=m>${R[k][1]}</span></span><span class=ch>›</span></button>`).join('')}
+function renderSlotPhone(el){const e=sel,L=LV.get(e.id),sb=el.querySelector('.sbody'),st=sb?sb.scrollTop:0,same=el.dataset.k===slot+':'+e.id;el.dataset.k=slot+':'+e.id;el.classList.remove('full');el.style.width='';el.style.top=(H-sheetVis('full'))+'px';el.style.removeProperty('--dx');
+ el.innerHTML=`<button id=edge aria-label="Back to the story"><span class="lv lv${L.n}">${L.n}</span><span class=vt>${esc(e.title)}</span><span class=pull>›</span></button><div class=mcard>`+(slot==='cards'
+  ?`<div class=sh><span class=lbl>More detail</span><button class=sbtn id=slotx aria-label="Back to the story">✕</button></div><div class=sbody><div class=mrows>${rowsHtml(e)}</div></div>`
+  :`<div class=sh><button class=sbtn id=slotback>← Back</button><h3>${SECS.find(x=>x[0]===slot)[1]}</h3></div><div class=sbody>${sectionHtml(e,slot)}</div>`)+'</div>';
+ el.classList.add('in');if(same&&el.querySelector('.sbody'))el.querySelector('.sbody').scrollTop=st}
+{const el=$('#slot');let d=null;
+ el.addEventListener('pointerdown',e=>{if(!narrow()||!e.target.closest('#edge'))return;d={x:e.clientX,dx:0,moved:0};el.setPointerCapture(e.pointerId);el.classList.add('dragging')});
+ el.addEventListener('pointermove',e=>{if(!d)return;d.dx=Math.max(0,e.clientX-d.x);d.moved=Math.max(d.moved,Math.abs(e.clientX-d.x));el.style.setProperty('--dx',d.dx+'px')});
+ const end=()=>{if(!d)return;const o=d;d=null;el.classList.remove('dragging');if(o.moved<8||o.dx>70)setSlot(null);else el.style.removeProperty('--dx')};
+ el.addEventListener('pointerup',end);el.addEventListener('pointercancel',end)}
+function renderSlot(){const el=$('#slot'),on=!!(slot&&sel&&!panel);document.body.classList.toggle('slot',on);
+ if(!on){el.classList.remove('in');return}
+ if(narrow()){if(sheetPos!=='full')setSheet('full');renderSlotPhone(el);return}el.style.top='';
+ const z=slotSize(),st=el.querySelector('.sbody')?el.querySelector('.sbody').scrollTop:0,same=el.dataset.k===slot+':'+sel.id;el.dataset.k=slot+':'+sel.id;el.style.width=z.w+'px';el.style.setProperty('--cw',z.cw+'px');el.style.setProperty('--ch',z.ch+'px');
+ el.classList.toggle('full',slot!=='cards');
+ el.innerHTML=slot==='cards'?`<div class=sh><span class=lbl>More detail</span><button class=sbtn id=slotx>Close ✕</button></div><div class=tcs>${tallCards(sel)}</div>`
+  :`<div class=sh><button class=sbtn id=slotback>← All four</button><h3>${SECS.find(x=>x[0]===slot)[1]}</h3><button class=sbtn id=slotx aria-label="Close detail">✕</button></div><div class=sbody>${sectionHtml(sel,slot)}</div>`;
+ el.classList.add('in');if(same&&el.querySelector('.sbody'))el.querySelector('.sbody').scrollTop=st}
+function setSlot(v){slot=v;if(v&&pl)closePlay(true);renderCard()}
+$('#slot').addEventListener('click',ev=>{const t=ev.target;if(t.closest('#slotx')){setSlot(null);return}if(t.closest('#slotback')){setSlot('cards');return}
+ const c=t.closest('[data-s]');if(c){setSlot(c.dataset.s);return}
+ const gh=t.closest('[data-g]');if(gh){const k=gh.dataset.g;gopen.has(k)?gopen.delete(k):gopen.add(k);renderSlot();return}
+ const gm=t.closest('[data-gm]');if(gm){const k=gm.dataset.gm;gshow.set(k,(gshow.get(k)||GFIRST)+GSTEP);renderSlot();return}
+ const b=t.closest('[data-h]');if(b){setHour(+b.dataset.h);return}});
+$('#slot').addEventListener('pointerenter',()=>overCard=true);$('#slot').addEventListener('pointerleave',()=>overCard=false);
 function bars(e){const mx=Math.max(...e.hraw,1);return `<div class=bars>${e.hraw.map((v,h)=>`<div class="${h===hour?'cur':''}" data-h="${h}" title="${HRS[h]}: ${v} headlines, ${e.hown[h]} independent reports" style="height:${Math.max(3,v/mx*100)}%"><i style="height:${v?e.hown[h]/v*100:0}%"></i></div>`).join('')}</div><div class=note>One bar per hour: all headlines, with independent reports in blue. Click a bar to move the clock.</div>`}
 function placeCard(i){const p=PL[i],n=p.rep[hour],near=RANK.filter(e=>placeOf(e)>=0&&placeOf(e)!==i).map(e=>[PL[placeOf(e)].v.angleTo(p.v),e]).sort((a,b)=>a[0]-b[0]).slice(0,3).map(x=>x[1]);
  return `<div class=head><h2>${esc(pname(p.name))}</h2></div><p class=sum>${cap1(num(n))} separate report${n===1?'':'s'} named this place so far today. ${p.ev.length?'':'No large story is centred here.'}</p>
@@ -779,27 +887,26 @@ function patterns(){if(LIVE)return '<div class=head><h2>Patterns</h2></div><p cl
 const scroller=()=>narrow()?$('#card .in')||$('#card'):$('#card');
 function renderCard(){const c=$('#card'),st=scroller().scrollTop,was=c.classList.contains('in');let h='';
  if(panel==='pat')h=patterns();else if(panel==='about')h=about();else if(sel)h=storyCard(sel);else if(selPlace!=null)h=placeCard(selPlace);
- if(!h){c.classList.remove('in');layout();return}
- c.innerHTML=`<div id=grab></div><button id=x aria-label="Close">✕</button><div class=in>${h}</div>`;c.classList.add('in');setSheet(was?sheetPos:'half');scroller().scrollTop=st;layout();if(sel&&!panel){lifeDot(hour);playBtn();markTl()}}
+ if(!h){c.classList.remove('in');renderSlot();layout();return}
+ c.innerHTML=`<div id=grab></div><button id=x aria-label="Close">✕</button><div class=in>${h}</div>`;c.classList.add('in');setSheet(was?sheetPos:sel&&!panel?'full':'half');scroller().scrollTop=st;renderSlot();layout();if(sel&&!panel){lifeDot(hour);playBtn();markTl()}}
 function setHash(){try{history.replaceState(null,'',sel?`#e=${sel.id}&h=${hour}`:location.pathname+location.search)}catch(_){}}
 function pick(id,opt={}){const e=EV.get(id);if(!e)return;
- if(LIVE&&!ROWS.has(id)){toast('Loading the story…',8000);loadStory(id).then(ok=>{if(!GEN.alive)return;if(ok){$('#toast').classList.remove('in');pick(id,opt)}else toast('This story could not be loaded. Check the connection and try again.',5000)});return}if(brief)closeBrief();if(!opt.fromBrief)fromBrief=false;hideCap();capUntil=-1;panel=null;if(sel!==e){fold=new Set();moreOpen=false}
+ if(LIVE&&!ROWS.has(id)){toast('Loading the story…',8000);loadStory(id).then(ok=>{if(!GEN.alive)return;if(ok){$('#toast').classList.remove('in');pick(id,opt)}else toast('This story could not be loaded. Check the connection and try again.',5000)});return}if(brief)closeBrief();if(!opt.fromBrief)fromBrief=false;hideCap();capUntil=-1;panel=null;if(sel!==e){gopen=new Set();gshow=new Map();slot=null}
  if(pl)closePlay(true);sel=e;selPlace=null;seen.add(id);cardP=-1;$('#hov').classList.remove('in');spreadK=1;const p=placeOf(e);focusP=p;setHover(-1);
  if(!opt.keepHour&&artsAt(e,hour)===0)setHour(G.ev[id].peak,true);
  if(p>=0)flyTo(PL[p].lat,PL[p].lon,opt.jump?1:1200);
- buildArcs();$('#conn').classList.remove('in');connFor=null;if(narrow()){mode='top';$('#list').classList.remove('all');sheetPos='half'}renderTop();renderAll();renderCard();scroller().scrollTop=0;setHash();
+ buildArcs();$('#conn').classList.remove('in');connFor=null;if(narrow()){mode='top';$('#list').classList.remove('all');sheetPos='full'}renderTop();renderAll();renderCard();scroller().scrollTop=0;setHash();
  if(opt.play)startPlay(opt.play);else if(RM){drawArcs();showConn()}else startPlay('day',{quick:true})}
 function pickPlace(i){closeBrief();const p=PL[i];if(p.ev.length){pick(p.ev[0].id);return}closeStory();selPlace=i;focusP=i;flyTo(p.lat,p.lon);renderCard()}
-function closeStory(){if(pl)closePlay(true);sel=null;spreadK=1;clearArcs();$('#conn').classList.remove('in');connFor=null;setSun(hour);setHash()}
+function closeStory(){if(pl)closePlay(true);sel=null;slot=null;spreadK=1;clearArcs();$('#conn').classList.remove('in');connFor=null;setSun(hour);setHash()}
 function closeCard(){closeStory();selPlace=null;panel=null;renderTop();renderAll();renderCard();lastTouch=performance.now()}
 function closePanel(){panel=null;renderCard()}
 $('#card').addEventListener('click',ev=>{const t=ev.target;if(t.id==='x'){panel?closePanel():closeCard();return}
  if(t.closest('#watch')){togglePlay();return}
  const li=t.closest('.tl li');if(li&&!t.closest('a')){li.dataset.d?startPlay('week',{d:li.dataset.d}):startPlay('day');return}
  if(t.id==='backbrief'){const b=fromBrief;closeCard();brief={order:b.order};openBrief(b.i,b.order);brief.stop=b.stop;showBrief(b.i,0);return}
- if(t.id==='spreadb'){moreOpen=true;fold.add('a');renderCard();if(narrow())setSheet('full');const el=$('#card [data-f=a]');if(el)el.scrollIntoView({behavior:RM?'auto':'smooth',block:'start'});return}
- if(t.id==='moreb'){moreOpen=!moreOpen;renderCard();if(moreOpen){if(narrow())setSheet('full');$('#detail').scrollIntoView({behavior:RM?'auto':'smooth',block:'start'})}return}
- const f=t.closest('[data-f]');if(f){const k=f.dataset.f;fold.has(k)?fold.delete(k):fold.add(k);renderCard();return}
+ if(t.id==='spreadb'){setSlot('a');return}
+ if(t.id==='moreb'){setSlot(slot&&!narrow()?null:'cards');return}
  const b=t.closest('[data-h]');if(b){setHour(+b.dataset.h);return}const e=t.closest('[data-e]');if(e)pick(+e.dataset.e)});
 function openPanel(k){closeBrief();fromBrief=false;touch();closeStory();selPlace=null;panel=k;renderTop();renderCard();scroller().scrollTop=0;if(narrow())setSheet('full')}
 $('#aboutb').addEventListener('click',()=>openPanel('about'));
@@ -842,7 +949,7 @@ $('#briefb').addEventListener('click',()=>brief?closeBrief():openBrief());
  c.addEventListener('pointerdown',e=>{if(!narrow()||e.target.closest('#x')||!e.target.closest('#grab,.head'))return;d={y:e.clientY,ty:H-60-sheetVis(),moved:0};c.setPointerCapture(e.pointerId);c.classList.add('dragging')});
  c.addEventListener('pointermove',e=>{if(!d)return;const dy=e.clientY-d.y;d.moved=Math.max(d.moved,Math.abs(dy));d.cur=clamp(d.ty+dy,0,H-60-peekH);c.style.setProperty('--ty',d.cur+'px')});
  const end=e=>{if(!d)return;c.classList.remove('dragging');const o=d;d=null;
-  if(o.moved<8){setSheet(sheetPos==='peek'?'half':sheetPos==='half'?'full':'half');return}
+  if(o.moved<8){setSheet(sheetPos==='full'?'half':'full');return}
   const vis=H-60-o.cur;setSheet(['peek','half','full'].map(p=>[Math.abs(sheetVis(p)-vis),p]).sort((a,b)=>a[0]-b[0])[0][1])};
  c.addEventListener('pointerup',end);c.addEventListener('pointercancel',end)}
 const menu=$('#menu'),openMenu=on=>{menu.hidden=!on;$('#menub').setAttribute('aria-expanded',on);if(on)menu.querySelector('[data-m=tour]').textContent=tourI>0?'Resume tour':'Take the tour'};
@@ -860,7 +967,7 @@ if(matchMedia('(pointer:coarse)').matches)$('#hint').textContent='Drag to turn �
 
 // ---------- clock ----------
 function setHour(h,quiet){hour=h;$('#hr').value=h;$('#hr2').value=h;$('#clock').innerHTML=HRS[h].replace(' UTC','<span class=utc> UTC</span>');const hadPl=plOpen();if(pl)closePlay(true);setSun(h);
- if(sel){buildArcs();drawArcs();if(!quiet)setHash()}renderTop();renderAll();if(!quiet&&(sel||selPlace!=null)&&!panel)renderCard();if(hadPl){if(sel)showConn();narrow()?setSheet('half'):layout()}if(hoverP>=0)hovLabel(hoverP)}
+ if(sel){buildArcs();drawArcs();if(!quiet)setHash()}renderTop();renderAll();if(!quiet&&(sel||selPlace!=null)&&!panel)renderCard();if(hadPl){if(sel)showConn();narrow()?setSheet('full'):layout()}if(hoverP>=0)hovLabel(hoverP)}
 $('#hr').addEventListener('input',e=>setHour(+e.target.value));
 function stopPlay(){if(playing){clearInterval(playing);playing=null;$('#play').textContent='▶'}}
 $('#play').addEventListener('click',()=>{if(playing){stopPlay();return}$('#play').textContent='❚❚';if(hour>=LAST)setHour(0);playing=setInterval(()=>{if(hour>=LAST)stopPlay();else setHour(hour+1)},1700)});
@@ -870,7 +977,7 @@ function frame(t){const dt=Math.min(250,t-lastT||16);lastT=t;stepOpening(t);step
  earthMat.uniforms.night.value+=((pl&&!pl.done&&pl.steps[pl.i].k==='hour'?.8:sel?.35:.2)-earthMat.uniforms.night.value)*(1-Math.exp(-dt/600));
  mounds(dt);drawArcs();labels(t);renderer.render(scene,cam);overlay();requestAnimationFrame(frame)}
 if(!LIVE)$('#range').textContent=`One day of world news · ${HRS[0].replace(' UTC','')} to ${HRS[LAST]}, ${D.hours[LAST].slice(0,4)}`;
-addEventListener('resize',()=>{size();setSheet(sheetPos);if(sel&&connFor===sel.id)showConn()});size();setHour(LAST,true);renderTop();
+addEventListener('resize',()=>{size();setSheet(sheetPos);renderSlot();layout();if(sel&&connFor===sel.id)showConn()});size();setHour(LAST,true);renderTop();
 const hm=location.hash.match(/e=(\d+)(?:&h=(\d+))?(?:&play=(week|day))?/);$('#sort').value=sortBy;
 // New data arrived while the page was open: keep the view, let known mountains grow or shrink from their old height and new ones rise.
 if(CARRY){for(let i=0;i<NP;i++){const c=CARRY.m.get(PL[i].lat+','+PL[i].lon);if(c){rise[i]=c[0];curK[i]=c[1]}}riseT.fill(1);Object.assign(view,CARRY.view);$('#list').classList.add('in');showChrome();
