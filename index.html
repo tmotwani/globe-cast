@@ -80,6 +80,7 @@ h2,h3,p{margin:0}
 .life svg{display:block;width:100%;height:auto;margin-top:6px;overflow:visible}
 .life .ax{display:flex;justify-content:space-between;font-size:12.5px;color:var(--dim);margin-top:2px}
 .phases{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:12px}
+#card,#card .in,#card .in *{touch-action:pan-y}.surpnav{display:flex;align-items:center;gap:8px;margin:0 44px 12px 0;font-size:14px;color:var(--dim)}.surpnav .sp{flex:1}.surpnav b{color:var(--acc);font-weight:600}.surpnav span{white-space:nowrap}.surpnav button{flex:none;font:inherit;font-weight:600;color:var(--acc);background:var(--acc-soft);border:0;border-radius:999px;height:34px;min-width:34px;padding:0 12px;cursor:pointer;white-space:nowrap}.surpnav button:disabled{color:var(--dim);background:var(--soft);cursor:default}
 .phases span{text-align:center;font-size:13.5px;padding:7px 2px;border-radius:999px;background:var(--soft);color:var(--dim)}
 .phases span.on{background:var(--acc);color:#fff;font-weight:600}
 .phases span.was{background:var(--acc-soft);color:var(--acc)}
@@ -192,6 +193,7 @@ table{border-collapse:collapse;width:100%;font-size:13.5px}td,th{padding:4px 6px
 #conn .b.on{width:auto;height:auto;padding:5px 13px;border-radius:999px;background:var(--card);box-shadow:var(--shadow);font-size:13.5px;font-weight:600;color:#2c3f9c;white-space:nowrap}
 
 #cap .also{margin-top:8px;padding-top:8px;border-top:1px solid var(--line);font-size:14px;color:var(--ink);opacity:0;transition:opacity .8s}#cap .also.in{opacity:1}#cap .also:empty{display:none}#cap .also b{font-weight:600}
+#cap .tnav{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:14px;color:var(--dim)}#cap .tnav .sp{flex:1}#cap .tnav button{font:inherit;color:var(--ink);background:var(--bg);border:0;border-radius:999px;min-width:34px;height:34px;padding:0 12px;cursor:pointer}#cap .tnav button:hover{background:var(--line)}
 #endmsg{background:var(--card);border-radius:999px;box-shadow:var(--shadow);padding:11px 20px;font-size:15px;white-space:nowrap;transition:opacity .9s}
 .wander{margin-top:16px}.wander .lbl{margin:12px 0 6px}
 .wrow{display:grid;grid-template-columns:1fr 1fr;gap:8px}
@@ -379,7 +381,7 @@ function spreadOf(e){if(SPR.has(e.id))return SPR.get(e.id);const byh=Array.from(
  SPR.set(e.id,at);return at}
 const tops=(m,skip,n=4)=>[...m].filter(x=>!skip.includes(x[0])).sort((a,b)=>b[1]-a[1]).slice(0,n);
 function startedHtml(e,h){const at=spreadOf(e).slice(0,h+1),f=at.find(x=>x.nw.length);if(!f)return'';const now=at[at.length-1],mvs=at.filter(x=>x.moved),mv=mvs[mvs.length-1],fl=f.nw.map(cn),names=fl.length>3?andList(fl.slice(0,3).concat(num(fl.length-3)+' more')):andList(fl),tot=sum([...now.cnt.values()]);
- let t=f.h===0?`Already in outlets in ${names} when this day of data begins (${HRS[0]}).`:`First seen at ${HRS[f.h]} in outlets in ${names}.`;
+ let t=f.h===0?`Already in outlets in ${names} when ${LIVE?'the last 24 hours begin':'this day of data begins'} (${HRS[0]}).`:`First seen at ${HRS[f.h]} in outlets in ${names}.`;
  if(now.cnt.size>1)t+=mv?` The centre of the story ${mvs.length>1?'last ':''}moved from ${cn(mv.moved[0])} to ${cn(mv.moved[1])} at ${HM[mv.h]}.`:` ${cap1(cn(now.lead))} has had the most articles throughout.`;
  if(now.cnt.size>1)t+=` Outlets in ${cn(now.lead)} now carry ${now.cnt.get(now.lead)} of its ${tot} articles.`;
  return `<div class=started><div class=lbl>Where it started</div><p>${esc(t)}</p><button class=lnk id=spreadb>See it reach each country, with counts →</button></div>`}
@@ -402,12 +404,16 @@ PL.forEach(p=>{p.lv=p.ev.length?LV.get(p.ev[0].id).n:0;p.w=p.lv?.024+.085*Math.s
 
 // ---------- regions, tour stops and the wander lists (rules in LIMITS.md) ----------
 const REG=['South Asia','East Asia and Pacific','Middle East','Europe','Africa','North America','Latin America'];
-function regionOf(lat,lon){if(lon<-30)return lon<-130&&lat<30?1:lat>=25?5:6;if(lat>=36&&lon<45)return 3;if(lat>=12&&lat<42&&lon>=25&&lon<63)return 2;if(lon<52&&lat<36)return 4;if(lon>=60&&lon<97.5&&lat>=5&&lat<38)return 0;return 1}
+function regionOf(lat,lon){if(lon<-30)return lon<-130&&lat<30?1:lat>=25?5:6;if(lat>=36&&lon<45)return 3;if(lat>=12&&lat<42&&lon>=25&&lon<63&&!(lat<22&&lon<37+(22-lat)*.66))return 2;if(lon<52&&lat<36)return 4;if(lon>=60&&lon<97.5&&lat>=5&&lat<38)return 0;return 1}
 const firstHour=e=>e.hraw.findIndex(v=>v>0),angle=(a,b)=>PL[placeOf(a)].v.angleTo(PL[placeOf(b)].v);
 const nearbyOf=(e,n=4,pool=RANK)=>placeOf(e)<0?[]:pool.filter(x=>x!==e&&placeOf(x)>=0).map(x=>[angle(e,x),x]).sort((a,b)=>a[0]-b[0]).slice(0,n).map(x=>x[1]);
 const newestOf=(e,n=4)=>RANK.filter(x=>x!==e&&firstHour(x)<=hour).sort((a,b)=>firstHour(b)-firstHour(a)).slice(0,n);
 const subjOf=e=>{const c=G.ev[e.id].cats;return c.length?[...c].sort((a,b)=>b[1]-a[1])[0][0]:-1},similarOf=(e,n=4)=>subjOf(e)<0?[]:RANK.filter(x=>x!==e&&subjOf(x)===subjOf(e)).slice(0,n);
-function tourStops(){const out=[];REG.forEach((name,r)=>{const evs=RANK.filter(e=>{const g=G.ev[e.id];return g.place&&regionOf(g.place[1],g.place[2])===r&&artsAt(e,hour)>0&&news(e)});if(!evs.length)return;
+// A story is shown at its place in the tour only when the place can be seen in the story: a part of the place's name (town, region or country)
+// starts a word of the story's title, or the place is in the country whose outlets carried most of it.
+const placeOk=e=>{const g=G.ev[e.id];if(!g.place)return false;const parts=g.place[0].toLowerCase().split(',').map(x=>x.trim()).filter(x=>x.length>=4),t=' '+e.title.toLowerCase().replace(/[^a-z ]/g,' ')+' ',c=parts[parts.length-1];
+ return parts.some(x=>t.includes(' '+x))||(!!g.topc&&g.topc.toLowerCase()===c)};
+function tourStops(){const out=[];REG.forEach((name,r)=>{const evs=RANK.filter(e=>{const g=G.ev[e.id];return g.place&&regionOf(g.place[1],g.place[2])===r&&artsAt(e,hour)>0&&news(e)&&placeOk(e)});if(!evs.length)return;
   const lead=[...evs].sort((a,b)=>LV.get(b.id).n-LV.get(a.id).n||SP.get(b.id).s-SP.get(a.id).s)[0],others=evs.filter(e=>e!==lead&&placeOf(e)!==placeOf(lead)),rising=others.filter(e=>{const n=phase(e,hour).n;return n===1||n===2});
   out.push({name,lead,rising:rising.length>0,near:nearbyOf(lead,2,rising.length?rising:others)})});return out}
 
@@ -609,29 +615,35 @@ function stepOpening(t){if(!opening)return;const o=opening,dt=t-o.t0,g=G.ev[o.e.
  if(o.s<1&&dt>900){o.s=1;flyTo(g.place[1],g.place[2],3400)}
  if(dt>900)view.k=.8+.2*ease(clamp((dt-900)/3400,0,1));
  if(o.s<2&&dt>3200){o.s=2;riseT[o.p]=1;focusP=o.p}
- if(o.s<3&&dt>4500){o.s=3;showCap(o.e,'The biggest story of the day')}
+ if(o.s<3&&dt>4500){o.s=3;showCap(o.e,LIVE?'The biggest story of the last 24 hours':'The biggest story of the day')}
  if(o.s<4&&dt>6200){o.s=4;riseT.fill(1);$('#list').classList.add('in')}
  if(dt>7800){opening=null;showChrome();capUntil=t+9000;tourAt=t+4500}}
 function endOpening(){stopTour();if(!opening&&capUntil<0)return;opening=null;capUntil=-1;tourAt=-1;view.k=1;riseT.fill(1);$('#list').classList.add('in');showChrome();hideCap()}
 function showChrome(){tourBtn();$('#time').classList.add('in');$('#hint').classList.add('in');setTimeout(()=>$('#hint').classList.remove('in'),9000)}
 let capE=null,capUntil=-1;
 let tour=null,tourAt=-1,tourI=0;
-function tourBtn(){const b=$('#tourb');b.hidden=!!(tour||opening||tourAt>0);b.textContent=tourI>0?'Resume tour':'Take the tour'}
+function tourBtn(){const b=$('#tourb'),t=tour?'Stop the tour':tourI>0?'Resume the tour':'Take the tour';b.hidden=!!opening;b.textContent=t;const m=$('#menu [data-m=tour]');if(m)m.textContent=t}
+function tourGo(d){if(!tour)return;tourI=(tourI+d+tour.stops.length)%tour.stops.length;tour.t0=performance.now();tour.s=0;tour.hand=true}
 function startTour(){closeBrief();if(sel||selPlace!=null||panel)closeCard();const stops=tourStops();if(tourI>=stops.length)tourI=0;$('#endmsg').classList.remove('in');capUntil=-1;tour={stops,t0:performance.now(),s:0};riseT.fill(1);$('#list').classList.add('in');showChrome();tourBtn()}
 function stopTour(){tourAt=-1;if(tour){tour=null;glowP.clear();hideCap()}$('#endmsg').classList.remove('in');tourBtn()}
 function stepTour(t){if(tourAt>0&&t>tourAt&&!opening){tourAt=-1;if(!sel&&selPlace==null&&!panel&&!brief)startTour()}
  if(!tour)return;const st=tour.stops[tourI],dt=t-tour.t0,p=placeOf(st.lead);
- if(tour.s<1){tour.s=1;glowP.clear();focusP=p;cardP=-1;$('#hov').classList.remove('in');flyTo(PL[p].lat,PL[p].lon,2200);showCap(st.lead,st.name,pname(PL[p].name)+'.')}
+ if(tour.s<1){tour.s=1;glowP.clear();focusP=p;cardP=-1;$('#hov').classList.remove('in');flyTo(PL[p].lat,PL[p].lon,tour.hand?1100:2200);showCap(st.lead,st.name,pname(PL[p].name)+'.');$('#cap .also').insertAdjacentHTML('beforebegin',`<div class=tnav><button data-t=-1 aria-label="Previous stop">‹</button><span>${tourI+1} of ${tour.stops.length}</span><button data-t=1 aria-label="Next stop">›</button><span class=sp></span><button data-t=0>Stop</button></div>`)}
  if(tour.s<2&&dt>6000&&st.near.length){tour.s=2;st.near.forEach(e=>glowP.add(placeOf(e)));const a=$('#cap .also');a.innerHTML=`${st.rising?'Also rising nearby':'Also nearby'}: ${st.near.map(e=>`<b>${esc(e.title.length>60?e.title.slice(0,58)+'…':e.title)}</b>`).join(' · ')}`;a.classList.add('in')}
  if(dt>(st.near.length?10500:6500)){tourI++;tour.t0=t;tour.s=0;if(tourI>=tour.stops.length){tour=null;tourI=0;glowP.clear();hideCap();$('#endmsg').classList.add('in');endUntil=t+12000;tourBtn()}}}
 let endUntil=-1,capLast=null;
 function showCap(e,kicker,lead=''){capE=capLast=e;const L=LV.get(e.id),n=ctyAt(e,hour).length,ph=phase(e,hour);
  $('#cap').innerHTML=`<div class=k>${esc(kicker)}</div><div class=t><span class="lv lv${L.n}" title="${lvt(L)}">${L.n}</span><span>${esc(e.title)}</span></div><p>${esc(lead)} Level ${L.n}, ${L.name}. Reported in ${num(n)} ${n===1?'country':'countries'}${ph.n?', and now '+PH[ph.n-1].toLowerCase():''}.</p><div class=also></div>`;$('#cap').classList.add('in')}
 function hideCap(){$('#cap').classList.remove('in');capE=null}
-$('#cap').addEventListener('click',()=>{if(capLast)pick(capLast.id)});
-$('#tourb').addEventListener('click',()=>startTour());
-// Surprise me: the most surprising story not opened yet in this visit
-$('#surp').addEventListener('click',()=>{const pool=D.events.filter(e=>!seen.has(e.id)&&news(e)).sort((a,b)=>SP.get(b.id).s-SP.get(a.id).s);if(!pool.length){seen.clear();return $('#surp').click()}pick(pool[0].id)});
+$('#cap').addEventListener('click',ev=>{const b=ev.target.closest('[data-t]');if(b){+b.dataset.t?tourGo(+b.dataset.t):stopTour();return}if(capLast)pick(capLast.id)});
+$('#tourb').addEventListener('click',()=>tour?stopTour():startTour());
+// Surprise me: a sequence of up to 20 stories not opened yet in this visit, the most surprising first. The card of each has Next and Back.
+let surp=null;const SURPN=20;
+function surpStart(){let pool=D.events.filter(e=>!seen.has(e.id)&&news(e));if(!pool.length){seen.clear();pool=D.events.filter(news)}pool.sort((a,b)=>SP.get(b.id).s-SP.get(a.id).s);surp={order:pool.slice(0,SURPN).map(e=>e.id),i:0};pick(surp.order[0],{surp:true})}
+function surpGo(d){if(!surp)return;const i=surp.i+d;if(i<0||i>=surp.order.length)return;surp.i=i;pick(surp.order[i],{surp:true})}
+const surpOn=()=>!!surp&&!!sel&&surp.order[surp.i]===sel.id;
+function surpHtml(){const n=surp.order.length,i=surp.i,S=SP.get(sel.id);return `<div class=surpnav><span title="Surprise: ${SLAB[S.n-1]}"><b>Surprise me</b> · ${i+1} of ${n}</span><span class=sp></span><button data-sg=-1 aria-label="Previous surprise"${i?'':' disabled'}>‹</button><button data-sg=1${i<n-1?'':' disabled'}>${i<n-1?'Next ›':'Last one'}</button></div>`}
+$('#surp').addEventListener('click',surpStart);
 
 // ---------- floating labels ----------
 function place(el,x,y,ax='l'){const w=el.offsetWidth,h=el.offsetHeight;let X=ax==='c'?x-w/2:x,Y=y;X=clamp(X,8,W-w-8);Y=clamp(Y,8,H-h-8);el.style.transform=`translate(${Math.round(X)}px,${Math.round(Y)}px)`}
@@ -664,13 +676,16 @@ const up=e=>{ptrs.delete(e.pointerId);gl.classList.remove('grab');if(ptrs.size<2
 gl.addEventListener('pointerup',up);gl.addEventListener('pointercancel',e=>{ptrs.delete(e.pointerId);drag=null});
 gl.addEventListener('pointerleave',()=>{overGlobe=false;setHover(-1)});
 gl.addEventListener('wheel',e=>{e.preventDefault();touch();view.zoom=clamp(view.zoom*(e.deltaY>0?.92:1.09),.6,3.2)},{passive:false});
-addEventListener('keydown',e=>{if(['Shift','Control','Alt','Meta'].includes(e.key))return;touch();if(brief&&!/INPUT|SELECT/.test(document.activeElement.tagName)){if(e.key==='Escape'){closeBrief();return}if(['ArrowDown','ArrowRight',' ','PageDown'].includes(e.key)){briefStep(1);e.preventDefault();return}if(['ArrowUp','ArrowLeft','PageUp'].includes(e.key)){briefStep(-1);e.preventDefault();return}}
+addEventListener('keydown',e=>{if(['Shift','Control','Alt','Meta'].includes(e.key))return;
+ if(tour&&!/INPUT|SELECT/.test(document.activeElement.tagName)){if(e.key==='ArrowRight'||e.key==='ArrowLeft'){tourGo(e.key==='ArrowRight'?1:-1);e.preventDefault();return}if(e.key==='Escape'){stopTour();return}if(e.key!=='Enter'&&e.key!==' '&&e.key!=='Tab')return}
+ touch();if(brief&&!/INPUT|SELECT/.test(document.activeElement.tagName)){if(e.key==='Escape'){closeBrief();return}if(['ArrowDown','ArrowRight',' ','PageDown'].includes(e.key)){briefStep(1);e.preventDefault();return}if(['ArrowUp','ArrowLeft','PageUp'].includes(e.key)){briefStep(-1);e.preventDefault();return}}
  if(e.key==='Escape'){if(plOpen())closePlay();else if(slot&&!narrow())setSlot(slot==='cards'?null:'cards');else if(panel)closePanel();else if(sel||selPlace!=null)closeCard()}
  if(e.key===' '&&plOpen()&&!/INPUT|SELECT|BUTTON|A/.test(document.activeElement.tagName)){togglePlay();e.preventDefault()}
- if((e.key==='ArrowRight'||e.key==='ArrowLeft')&&!/INPUT|SELECT/.test(document.activeElement.tagName)){const o=[...D.events].sort(SORTS[sortBy][1]),i=sel?o.indexOf(sel):-1,n=o.length;pick(o[e.key==='ArrowRight'?(i+1)%n:(i-1+n)%n].id);e.preventDefault()}});
+ if((e.key==='ArrowRight'||e.key==='ArrowLeft')&&!/INPUT|SELECT/.test(document.activeElement.tagName)){if(surpOn()&&!plOpen()){surpGo(e.key==='ArrowRight'?1:-1);e.preventDefault();return}const o=[...D.events].sort(SORTS[sortBy][1]),i=sel?o.indexOf(sel):-1,n=o.length;pick(o[e.key==='ArrowRight'?(i+1)%n:(i-1+n)%n].id);e.preventDefault()}});
 for(const id of['#list','#card','#time','#top','#cap','#pl','#brief'])$(id).addEventListener('pointerenter',()=>overCard=true),$(id).addEventListener('pointerleave',()=>overCard=false);
 // any click, drag, scroll or key ends the opening and the tour
-addEventListener('pointerdown',touch,true);addEventListener('wheel',touch,{capture:true,passive:true});
+// A press or a scroll on the globe ends the tour; one on the tour card, the top bar, the menu or the story list does not.
+const touchEv=e=>{if(tour&&e.target.closest&&!e.target.closest('#gl'))return;touch()};addEventListener('pointerdown',touchEv,true);addEventListener('wheel',touchEv,{capture:true,passive:true});
 
 // ---------- left: top stories and the full list ----------
 const cline=(e)=>{const n=ctyAt(e,hour).length,ph=phase(e,hour);return `${SINCE.has(e.id)?'':cap1(LV.get(e.id).name)+' · '}${n} ${n===1?'country':'countries'}${ph.n?' · '+PH[ph.n-1].toLowerCase():''}`};
@@ -690,7 +705,7 @@ let qtext='';if(LIVE){$('#q').placeholder='Search stories';$('#q').setAttribute(
 $('#q').addEventListener('input',e=>{const q=e.target.value.trim().toLowerCase();qtext=q;qres=q.length<3?null:LIVE?[]:D.rows.map((r,i)=>i).filter(i=>D.rows[i][4].toLowerCase().includes(q));renderAll()});
 $('#list').addEventListener('click',ev=>{const a=ev.target.closest('[data-e]');if(a)pick(+a.dataset.e)});
 // hovering a card turns the globe to that story and highlights its mountain; moving away does nothing further
-$('#list').addEventListener('pointerover',ev=>{if(ev.pointerType!=='mouse')return;const a=ev.target.closest('.tc,.row');if(!a||sel)return;if(tour||tourAt>0)stopTour();const e=EV.get(+a.dataset.e),p=placeOf(e);if(p<0||focusP===p)return;hideCap();capUntil=-1;focusP=p;cardP=p;$('#hov').innerHTML=`<div class=p style="color:var(--ink);font-weight:600">${esc(pname(PL[p].name))}</div>`;$('#hov').classList.add('in');flyTo(PL[p].lat,PL[p].lon,1200)});
+$('#list').addEventListener('pointerover',ev=>{if(ev.pointerType!=='mouse')return;const a=ev.target.closest('.tc,.row');if(!a||sel||tour)return;if(tourAt>0)stopTour();const e=EV.get(+a.dataset.e),p=placeOf(e);if(p<0||focusP===p)return;hideCap();capUntil=-1;focusP=p;cardP=p;$('#hov').innerHTML=`<div class=p style="color:var(--ink);font-weight:600">${esc(pname(PL[p].name))}</div>`;$('#hov').classList.add('in');flyTo(PL[p].lat,PL[p].lon,1200)});
 
 // ---------- right: the story card ----------
 const link=r=>`<div class=hl><a href="${esc(r[3])}" target=_blank rel=noopener>${esc(r[4])}</a><div class=m>${esc(D.doms[r[2]])} · ${esc(D.cts[r[5]])} · ${HRS[r[1]]}${r[9]?'':' · <span class=warn>reprint</span>'}</div></div>`;
@@ -745,7 +760,7 @@ function parts(e){const g=G.ev[e.id],L=LV.get(e.id),S=SP.get(e.id),rows=ROWS.get
   <h4>First hour seen</h4>${fr.map(link).join('')}${lastH-firstH>=3?`<h4>Latest hour seen</h4>${lr.map(link).join('')}`:''}
   <h4>How each country's outlets told it</h4><div class=note>Click a country to see its headlines, a few at a time. Exact headlines, linked. Tone is an automatic score of the article's wording; below zero is negative wording.</div>`+[...by.entries()].sort((a,b)=>b[1].length-a[1].length).map(([c,rs])=>{const p=e.por.find(x=>x.c===c);return groupHtml('c:'+c,`${esc(c)} · ${rs.length} headline${rs.length>1?'s':''}${p?` · tone ${p.tone>0?'+':''}${p.tone}`:''}`,rs,p&&p.w.length?`<div class=note>Leans on: ${p.w.map(esc).join(', ')}</div>`:'')}).join('')};
  const C=()=>`<div>${g.cats.map(([c,s,l])=>`<span class="chip c" title="${l} times the usual rate">${esc(G.cats[c])} · ${Math.round(s*100)}%</span>`).join('')||'<span class=note>No subject stood out against the day\'s average.</span>'}</div><div class=note style="margin-top:8px">Subjects tagged in this story's articles more often than in the day's news overall (at least 1.3 times the usual rate). The percentage is the share of its articles with that tag. This is "mentioned together": it does not show that the story caused anything, and the tags are broad and noisy.</div>`;
- const N=()=>{const w=G.wiki[e.id];let s=`<h4>Level</h4><div><b>${lvt(L)}.</b> ${L.why}</div><div class=kv style="margin-top:6px"><span>Countries whose outlets carried it</span><span>${L.nc}</span><span>Hours with any headline</span><span>${L.hrs} of ${NH}</span><span>Independent reports</span><span>${L.own}</span><span>Share of the day's headlines</span><span>${(L.sh*100).toFixed(1)}%</span></div><div class=note style="margin-top:4px">The level is for the whole stored day and does not move with the clock.</div>
+ const N=()=>{const w=G.wiki[e.id];let s=`<h4>Level</h4><div><b>${lvt(L)}.</b> ${L.why}</div><div class=kv style="margin-top:6px"><span>Countries whose outlets carried it</span><span>${L.nc}</span><span>Hours with any headline</span><span>${L.hrs} of ${NH}</span><span>Independent reports</span><span>${L.own}</span><span>Share of the day's headlines</span><span>${(L.sh*100).toFixed(1)}%</span></div><div class=note style="margin-top:4px">${LIVE?'The level is for the last 24 hours as a whole and does not move with the clock. It is worked out again at each update.':'The level is for the whole stored day and does not move with the clock.'}</div>
   <h4>Surprise</h4><div>${meter(S.n)}<b>${SLAB[S.n-1]}</b> (${S.n} of 5)</div><div style="margin-top:4px"><b>${e.today_kw}</b> headlines today match its key words, against an average of <b>${fx(S.avg)}</b> a day over the seven days before${S.s>=0?`: ${fx(2**S.s)} times its usual level`:', which is below its usual level'}.</div>
   <div class=note style="margin-top:4px">Key words: ${e.kw.map(esc).join(', ')}. Last seven days, most recent first: ${e.prior.join(', ')}.</div><div style="margin-top:6px">Compared with last week: ${statusTag(e)}${shapes.map(x=>`<span class=chip>${esc(x)}</span>`).join('')}</div>
   <h4>Hour by hour</h4>${bars(e)}
@@ -855,7 +870,7 @@ function about(){const n=x=>x.toLocaleString('en'),c=D.counts,drop=c.records-c.k
  <h4>Play the story</h4>
  <p>The play has two parts. <b>The week</b> steps through the seven days before, one day at a time, and stops on each day the story moved. <b>Today</b> runs from the story's first hour ${LIVE?'in the window':'in the sample'} to the hour on the clock. It ends on where the story stands. You can pause, drag along the bar, and choose slow, normal or fast.</p>
  ${!LIVE?`<p><b>The story so far.</b> Each earlier step is a "beat": a short line of ten words at most, with the real headline it rests on linked under it. A language model chose the beats. It was given earlier headlines that share the story's key words, and told to keep only those that are an earlier step of the same event and to leave a day out when in doubt. It also wrote the one-sentence arc and the line on where the story stands. It read headlines only, and nobody has checked the beats against the articles, so follow the link before relying on one. ${D.events.filter(e=>G.arc[e.id]&&G.arc[e.id].beats.length).length} of the ${D.events.length} stories have at least one earlier beat. For ${D.events.filter(e=>!G.arc[e.id]).length} stories the model made no judgement; those show earlier headlines matched by key words only, and say so.</p>`:D.llm?'<p><b>The story so far.</b> Each earlier step is a "beat": a short line of ten words at most, with the real headline it rests on linked under it. A language model chose the beats from earlier headlines that share the story\'s key words. It was told to keep only earlier steps of the same event and to leave a day out when in doubt. The date, headline and link of a beat always come from the stored headline, never from the model, and a beat that names a person, place or number its headline does not is dropped. Nobody has checked the beats against the articles, so follow the link before relying on one. A story the model has not been asked about yet shows earlier headlines matched by key words only, and says so.</p>':'<p><b>The story so far.</b> On live data the earlier days are headlines that share the story\'s key words, and the card says so. The match is loose, so some are about other events.</p>'}
- <p><b>Size during the week.</b> On each earlier day the mountain's size follows that day's headlines matching the story's key words, against the stored day's. The match is loose. Days with no beat are passed quickly and marked quiet.</p>
+ <p><b>Size during the week.</b> On each earlier day the mountain's size follows that day's headlines matching the story's key words, against ${LIVE?"the last 24 hours'":"the stored day's"}. The match is loose. Days with no beat are passed quickly and marked quiet.</p>
  <p><b>Leading headline.</b> In the Today part, each hour shows the wording carried by the most outlets in that hour (the earliest if tied), so you can see the telling change. ${LIVE?'In a quiet hour a wording may be carried by a single outlet, so the leading headline can change for no deep reason.':'With one sampled file an hour many hours have a single outlet per wording, so the leading headline often changes for no deep reason.'}</p>
  <p>During Today a line is drawn from the centre of each country to the story's place, in the order those countries first appear. Lines start at a country's centre, never at a city. The day and night shading shows where the sun was at that hour and carries no data.</p>
  <h4>Where it started</h4>
@@ -866,7 +881,7 @@ function about(){const n=x=>x.toLocaleString('en'),c=D.counts,drop=c.records-c.k
  <h4>How it was told</h4>
  <p>The exact headlines, grouped by the country of the outlet, with an automatic score of how positive or negative the article's wording is. Different words and tone are shown; who is right is not.</p>
  <h4>The tour and the links between stories</h4>
- <p>The tour visits seven regions and shows the highest-level story in each. A story's region comes from the latitude and longitude of its place, using rough boxes. <b>Nearby</b> stories are the closest on the globe, <b>Newest</b> are the ones first seen most recently, and <b>Similar</b> share the same leading subject. <b>Surprise me</b> opens the most surprising story you have not opened yet.</p>
+ <p>The tour visits seven regions and shows the highest-level story in each whose place can be seen in the story: the place is named in its title, or it lies in the country whose outlets carried most of it. The arrows on the tour card, or the arrow keys, move between stops. A story's region comes from the latitude and longitude of its place, using rough boxes. <b>Nearby</b> stories are the closest on the globe, <b>Newest</b> are the ones first seen most recently, and <b>Similar</b> share the same leading subject. <b>Surprise me</b> opens the most surprising story you have not opened yet.</p>
  ${LIVE?'<p>Groups of headlines that are not news events (horoscopes, forecasts, shopping lists) are not filtered out of the live page yet. They can appear as stories.</p>':`<p>Five groups of headlines are not news events (horoscopes and date listings, radio bulletin titles, shopping lists and two sets of local weather forecasts). They stay in the full list and in search, and are left out of the top stories, the tour and Surprise me.</p>`}
  <h4>The Brief</h4>
  <p>The Brief shows the day one story at a time: level, title, the written summary, one line of numbers, a link to an article and a button to the full story. Swipe up or down on a phone; use the arrow keys, the wheel or the buttons on a laptop. The order is highest level first, then most surprising; "Newest first" orders by the hour a story was first seen. It stops after ${BRIEF_STOP} stories and offers to keep going. The article link is the headline that carries the story's title. The five groups that are not news are left out. A story shown in the Brief counts as seen in the other lists. On a phone the page opens on the Brief; on a laptop it opens on the globe.</p>
@@ -888,9 +903,9 @@ const scroller=()=>narrow()?$('#card .in')||$('#card'):$('#card');
 function renderCard(){const c=$('#card'),st=scroller().scrollTop,was=c.classList.contains('in');let h='';
  if(panel==='pat')h=patterns();else if(panel==='about')h=about();else if(sel)h=storyCard(sel);else if(selPlace!=null)h=placeCard(selPlace);
  if(!h){c.classList.remove('in');renderSlot();layout();return}
- c.innerHTML=`<div id=grab></div><button id=x aria-label="Close">✕</button><div class=in>${h}</div>`;c.classList.add('in');setSheet(was?sheetPos:sel&&!panel?'full':'half');scroller().scrollTop=st;renderSlot();layout();if(sel&&!panel){lifeDot(hour);playBtn();markTl()}}
+ c.innerHTML=`<div id=grab></div><button id=x aria-label="Close">✕</button><div class=in>${sel&&!panel&&surpOn()?surpHtml():''}${h}</div>`;c.classList.add('in');setSheet(was?sheetPos:sel&&!panel?'full':'half');scroller().scrollTop=st;renderSlot();layout();if(sel&&!panel){lifeDot(hour);playBtn();markTl()}}
 function setHash(){try{history.replaceState(null,'',sel?`#e=${sel.id}&h=${hour}`:location.pathname+location.search)}catch(_){}}
-function pick(id,opt={}){const e=EV.get(id);if(!e)return;
+function pick(id,opt={}){const e=EV.get(id);if(!e)return;if(tour)stopTour();if(!opt.surp)surp=null;
  if(LIVE&&!ROWS.has(id)){toast('Loading the story…',8000);loadStory(id).then(ok=>{if(!GEN.alive)return;if(ok){$('#toast').classList.remove('in');pick(id,opt)}else toast('This story could not be loaded. Check the connection and try again.',5000)});return}if(brief)closeBrief();if(!opt.fromBrief)fromBrief=false;hideCap();capUntil=-1;panel=null;if(sel!==e){gopen=new Set();gshow=new Map();slot=null}
  if(pl)closePlay(true);sel=e;selPlace=null;seen.add(id);cardP=-1;$('#hov').classList.remove('in');spreadK=1;const p=placeOf(e);focusP=p;setHover(-1);
  if(!opt.keepHour&&artsAt(e,hour)===0)setHour(G.ev[id].peak,true);
@@ -898,17 +913,19 @@ function pick(id,opt={}){const e=EV.get(id);if(!e)return;
  buildArcs();$('#conn').classList.remove('in');connFor=null;if(narrow()){mode='top';$('#list').classList.remove('all');sheetPos='full'}renderTop();renderAll();renderCard();scroller().scrollTop=0;setHash();
  if(opt.play)startPlay(opt.play);else if(RM){drawArcs();showConn()}else startPlay('day',{quick:true})}
 function pickPlace(i){closeBrief();const p=PL[i];if(p.ev.length){pick(p.ev[0].id);return}closeStory();selPlace=i;focusP=i;flyTo(p.lat,p.lon);renderCard()}
-function closeStory(){if(pl)closePlay(true);sel=null;slot=null;spreadK=1;clearArcs();$('#conn').classList.remove('in');connFor=null;setSun(hour);setHash()}
+function closeStory(){if(pl)closePlay(true);sel=null;surp=null;slot=null;spreadK=1;clearArcs();$('#conn').classList.remove('in');connFor=null;setSun(hour);setHash()}
 function closeCard(){closeStory();selPlace=null;panel=null;renderTop();renderAll();renderCard();lastTouch=performance.now()}
 function closePanel(){panel=null;renderCard()}
+{let sw=null;const c=$('#card');c.addEventListener('pointerdown',e=>{sw=e.pointerType==='mouse'||!surpOn()||e.target.closest('#grab,.head,a,button')?null:{x:e.clientX,y:e.clientY}});c.addEventListener('pointerup',e=>{if(!sw)return;const dx=e.clientX-sw.x,dy=e.clientY-sw.y;sw=null;if(Math.abs(dx)>60&&Math.abs(dx)>1.5*Math.abs(dy))surpGo(dx<0?1:-1)});c.addEventListener('pointercancel',()=>sw=null)}
 $('#card').addEventListener('click',ev=>{const t=ev.target;if(t.id==='x'){panel?closePanel():closeCard();return}
+ const sg=t.closest('[data-sg]');if(sg){surpGo(+sg.dataset.sg);return}
  if(t.closest('#watch')){togglePlay();return}
  const li=t.closest('.tl li');if(li&&!t.closest('a')){li.dataset.d?startPlay('week',{d:li.dataset.d}):startPlay('day');return}
  if(t.id==='backbrief'){const b=fromBrief;closeCard();brief={order:b.order};openBrief(b.i,b.order);brief.stop=b.stop;showBrief(b.i,0);return}
  if(t.id==='spreadb'){setSlot('a');return}
  if(t.id==='moreb'){setSlot(slot&&!narrow()?null:'cards');return}
  const b=t.closest('[data-h]');if(b){setHour(+b.dataset.h);return}const e=t.closest('[data-e]');if(e)pick(+e.dataset.e)});
-function openPanel(k){closeBrief();fromBrief=false;touch();closeStory();selPlace=null;panel=k;renderTop();renderCard();scroller().scrollTop=0;if(narrow())setSheet('full')}
+function openPanel(k){if(tour)stopTour();closeBrief();fromBrief=false;touch();closeStory();selPlace=null;panel=k;renderTop();renderCard();scroller().scrollTop=0;if(narrow())setSheet('full')}
 $('#aboutb').addEventListener('click',()=>openPanel('about'));
 
 // ---------- the Brief: the day in short cards (rules in LIMITS.md) ----------
@@ -918,7 +935,7 @@ let brief=null,fromBrief=false;
 const bornCmp=(a,b)=>LIVE?(b.born>a.born)-(b.born<a.born):0;
 const briefList=o=>D.events.filter(e=>news(e)&&(o!=='since'||SINCE.has(e.id))).sort(o==='new'?(a,b)=>bornCmp(a,b)||firstHour(b)-firstHour(a)||LV.get(b.id).n-LV.get(a.id).n:(a,b)=>LV.get(b.id).n-LV.get(a.id).n||(o==='since'?bornCmp(a,b):0)||SP.get(b.id).s-SP.get(a.id).s);
 const sinceWhen=()=>{const r=LIVE.ref;return `${+r.slice(6,8)} ${MON[+r.slice(4,6)]} ${r.slice(8,10)}:${r.slice(10,12)} UTC`};
-function openBrief(i=0,order){touch();if(sel||selPlace!=null||panel)closeCard();if(mode==='all'){mode='top';$('#list').classList.remove('all')}brief={order:order||(brief&&brief.order)||'level',i:0,stop:BRIEF_STOP};brief.list=briefList(brief.order);if(brief.order==='since')brief.stop=brief.list.length;fromBrief=false;
+function openBrief(i=0,order){if(tour)stopTour();touch();if(sel||selPlace!=null||panel)closeCard();if(mode==='all'){mode='top';$('#list').classList.remove('all')}brief={order:order||(brief&&brief.order)||'level',i:0,stop:BRIEF_STOP};brief.list=briefList(brief.order);if(brief.order==='since')brief.stop=brief.list.length;fromBrief=false;
  $('#brief').hidden=false;document.body.classList.add('brief');riseT.fill(1);$('#list').classList.add('in');showChrome();showBrief(i,0)}
 function closeBrief(){if(!brief)return;brief=null;$('#brief').hidden=true;document.body.classList.remove('brief');layout();lastTouch=performance.now()}
 function showBrief(i,dir){const b=brief,n=b.list.length,c=$('#bcard');b.i=clamp(i,0,Math.min(n,b.stop));const end=b.i>=Math.min(n,b.stop),e=end?null:b.list[b.i];
@@ -952,13 +969,13 @@ $('#briefb').addEventListener('click',()=>brief?closeBrief():openBrief());
   if(o.moved<8){setSheet(sheetPos==='full'?'half':'full');return}
   const vis=H-60-o.cur;setSheet(['peek','half','full'].map(p=>[Math.abs(sheetVis(p)-vis),p]).sort((a,b)=>a[0]-b[0])[0][1])};
  c.addEventListener('pointerup',end);c.addEventListener('pointercancel',end)}
-const menu=$('#menu'),openMenu=on=>{menu.hidden=!on;$('#menub').setAttribute('aria-expanded',on);if(on)menu.querySelector('[data-m=tour]').textContent=tourI>0?'Resume tour':'Take the tour'};
+const menu=$('#menu'),openMenu=on=>{menu.hidden=!on;$('#menub').setAttribute('aria-expanded',on);if(on)tourBtn()};
 $('#menub').addEventListener('click',()=>openMenu(menu.hidden));
 addEventListener('pointerdown',e=>{if(!menu.hidden&&!e.target.closest('#menu,#menub'))openMenu(false)},true);
 menu.addEventListener('click',e=>{const m=e.target.closest('[data-m]');if(!m)return;openMenu(false);const k=m.dataset.m;
  if(k==='brief')return openBrief();closeBrief();
  if(k==='stories'||k==='search'){if(sel||selPlace!=null||panel)closeCard();mode='all';$('#list').classList.add('all');renderAll();if(k==='search')$('#q').focus()}
- else if(k==='surp')$('#surp').click();else if(k==='tour')startTour();else if(k==='about')openPanel('about')});
+ else if(k==='surp')$('#surp').click();else if(k==='tour')tour?stopTour():startTour();else if(k==='about')openPanel('about')});
 $('#hr2').addEventListener('input',e=>setHour(+e.target.value));
 {const l=$('#list');let user=false,tm=0;l.addEventListener('pointerdown',()=>user=true);
  l.addEventListener('scroll',()=>{if(!narrow()||!user||mode==='all'||sel)return;clearTimeout(tm);tm=setTimeout(()=>{let best=null,bd=1e9;for(const a of l.querySelectorAll('.tc')){const r=a.getBoundingClientRect(),dd=Math.abs(r.left+r.width/2-W/2);if(dd<bd){bd=dd;best=a}}
@@ -976,6 +993,7 @@ $('#play').addEventListener('click',()=>{if(playing){stopPlay();return}$('#play'
 function frame(t){const dt=Math.min(250,t-lastT||16);lastT=t;stepOpening(t);stepTour(t);camera(t,dt);stepPlay(t,dt);
  earthMat.uniforms.night.value+=((pl&&!pl.done&&pl.steps[pl.i].k==='hour'?.8:sel?.35:.2)-earthMat.uniforms.night.value)*(1-Math.exp(-dt/600));
  mounds(dt);drawArcs();labels(t);renderer.render(scene,cam);overlay();requestAnimationFrame(frame)}
+$('#endmsg').textContent=(LIVE?'That was the last 24 hours.':'That was the day.')+' Pick any mountain, or press Surprise me.';
 if(!LIVE)$('#range').textContent=`One day of world news · ${HRS[0].replace(' UTC','')} to ${HRS[LAST]}, ${D.hours[LAST].slice(0,4)}`;
 addEventListener('resize',()=>{size();setSheet(sheetPos);renderSlot();layout();if(sel&&connFor===sel.id)showConn()});size();setHour(LAST,true);renderTop();
 const hm=location.hash.match(/e=(\d+)(?:&h=(\d+))?(?:&play=(week|day))?/);$('#sort').value=sortBy;
